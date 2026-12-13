@@ -1,112 +1,1170 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
-// Política de privacidad y cookies. AdSense exige una en el sitio; además la
-// web usa Google Analytics 4. BORRADOR: revisar los datos de contacto y el
-// texto legal antes de darlo por definitivo.
-const title = "Política de privacidad y cookies | San Andreas Roleplay";
+// Política de privacidad de San Andreas Roleplay SpA (juego, panel, foro,
+// Discord, API y esta web). AdSense exige una en el sitio: la sección 8.2
+// cubre Google Analytics y AdSense. Mismo formato que /terminos: las
+// referencias a "sección X" enlazan a su ancla y los servicios que cita el
+// texto se enlazan en su primera mención de cada apartado.
+const title = "Política de privacidad | San Andreas Roleplay";
 const description =
-  "Qué datos recoge gta-rol.com, qué cookies usa (Google Analytics y Google AdSense), quién trata la información y cómo ejercer tus derechos.";
-const updated = "2026-09-13";
+  "Qué datos trata San Andreas Roleplay en el juego, el panel, el foro, Discord y la web, quién del equipo los ve, cuánto tiempo se guardan y tus derechos.";
+// Fecha de publicación o de la última edición: actualízala cada vez que se
+// toque esta página (ver CLAUDE.md). El texto visible sale de aquí.
+const updated = "2026-12-13";
+const updatedLabel = new Date(`${updated}T12:00:00Z`).toLocaleDateString(
+  "es",
+  { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" },
+);
+const mail = "contacto@gta-rol.com";
+const UCP = "https://ucp.sarp.es";
+const SHOP = "https://ucp.sarp.es/app/ucp/shop";
+const FORUM = "https://forum.sarp.es";
+const DISCORD = "https://discord.gg/sa-rp";
+const TICKETS = "/docs/sistema-de-tickets";
+const BLEETER = "/docs/bleeter";
+const ext = { target: "_blank", rel: "noopener" };
 ---
 
-<Layout title={title} description={description} type="article">
-  <div class="mx-auto w-full max-w-3xl px-4 md:px-8 pt-24 md:pt-28 pb-16">
+<Layout
+  title={title}
+  description={description}
+  type="article"
+  modifiedTime={updated}
+>
+  <div class="mx-auto w-full max-w-4xl px-4 md:px-8 pt-24 md:pt-28 pb-16">
     <nav aria-label="Migas de pan" class="text-xs text-gray-400">
       <a href="/" class="hover:text-primary">Inicio</a>
       <span aria-hidden="true"> / </span>
-      <span class="text-gray-200">Privacidad y cookies</span>
+      <span class="text-gray-200">Política de privacidad</span>
     </nav>
 
     <article
-      class="docs-prose mt-6 rounded-2xl border border-[#2a2a2a] bg-[#0d0d0d] p-6 md:p-10"
+      class="docs-prose mt-6 rounded-2xl border border-[#2a2a2a] bg-[#0d0d0d] p-6 md:p-10 [&_h1]:uppercase [&_h2]:uppercase"
     >
-      <h1>Política de privacidad y cookies</h1>
+      <h1>Política de privacidad</h1>
+
       <p>
-        Esta página explica qué información se recoge cuando visitas
-        <strong>gta-rol.com</strong>, la web de presentación de San Andreas
-        Roleplay (SARP), y con qué finalidad. Última actualización:
-        <time datetime={updated}>13 de septiembre de 2026</time>.
+        Esta Política de Privacidad explica qué datos personales trata
+        <strong>San Andreas Roleplay SpA</strong> cuando usas el Servicio, para qué los usa y para
+        qué no, quién del equipo puede verlos y cuándo, por cuánto tiempo los
+        guarda y qué derechos tienes. Forma parte de los
+        <a href="/terminos">Términos y Condiciones de Servicio</a> (los
+        "Términos"); los términos con mayúscula que no se definen aquí tienen el
+        significado que les dan los Términos.
+      </p>
+      <p>
+        Al registrarte, y antes de usar el Servicio, debes aceptar expresamente
+        esta Política. Puedes leerla, descargarla e imprimirla en todo momento
+        en <a href="/privacidad">https://gta-rol.com/privacidad</a>.
       </p>
 
-      <h2>Responsable</h2>
+      <h2 id="seccion-1">1. Responsable y ley aplicable</h2>
       <p>
-        San Andreas Roleplay, comunidad de rol sobre GTA San Andreas. Contacto:
-        a través de nuestro
-        <a href="https://discord.gg/sa-rp" target="_blank" rel="noopener"
-          >servidor de Discord</a
-        >
-        o del <a href="https://forum.sarp.es" target="_blank" rel="noopener"
-          >foro</a
+        El responsable del tratamiento de tus datos es
+        <strong>San Andreas Roleplay SpA</strong>, RUT
+        78.575.976-1, con domicilio en Etchevers 210, oficina 303, comuna y
+        ciudad de Viña del Mar, Región de Valparaíso, Chile (en adelante, "SARP"
+        o "nosotros"). Contacto para todo lo relacionado con privacidad:
+        <a href={`mailto:${mail}`}>{mail}</a>.
+      </p>
+      <p>Esta Política se aplica al Servicio, que incluye:</p>
+      <ol type="a">
+        <li><a href="/">gta-rol.com</a>: sitio web principal;</li>
+        <li>
+          <a href={UCP} {...ext}>ucp.sarp.es</a>: panel de control de usuario
+          (el "panel de usuario");
+        </li>
+        <li>
+          <a href={FORUM} {...ext}>forum.sarp.es</a>: foro de la comunidad;
+        </li>
+        <li>
+          el servidor de juego, el launcher oficial, el
+          <a href={DISCORD} {...ext}>servidor de Discord de SARP</a> y la API.
+        </li>
+      </ol>
+      <p>
+        SARP trata tus datos conforme a la Ley N° 19.628 sobre Protección de la
+        Vida Privada y, desde el 15 de octubre de 2027, fecha en que entran en
+        vigencia las modificaciones que le introduce la Ley N° 21.719 (según la
+        Ley N° 21.855), también conforme a esas modificaciones.
+      </p>
+      <p>
+        Tratamos tus datos sobre la base de tu consentimiento expreso, que
+        entregas al aceptar esta Política; de la ejecución del contrato que
+        celebras al aceptar los Términos; del cumplimiento de obligaciones
+        legales (por ejemplo, tributarias); y del interés legítimo de SARP en
+        mantener el Servicio seguro, prevenir fraudes y hacer cumplir sus
+        normas.
+      </p>
+
+      <h2 id="seccion-2">2. Quién del equipo puede ver tus datos y cuándo</h2>
+
+      <h3 id="seccion-2-1">2.1. Rangos del equipo</h3>
+      <p>
+        El equipo de administración se organiza en rangos, de menor a mayor:
+        Helper, Game Moderator, Game Admin, Senior Admin, Developer, Lead Admin y
+        Management. Además hay equipos especiales (facciones, propiedades y
+        anti-trampas) cuyos miembros pueden no tener rango. En esta Política,
+        "Game Moderator o superior" significa todos los rangos desde Game
+        Moderator hacia arriba, y así con cada rango.
+      </p>
+
+      <h3 id="seccion-2-2">2.2. Reglas que se aplican a todo el equipo</h3>
+      <ol type="a">
+        <li>
+          <strong>Necesidad:</strong> el equipo solo consulta datos personales
+          cuando una tarea concreta lo requiere, como atender un
+          <a href={TICKETS}>ticket</a>, revisar un reporte o una apelación,
+          investigar un incumplimiento, un fraude o una multicuenta, o resolver
+          un problema técnico. Está prohibido consultarlos por curiosidad o para
+          fines personales.
+        </li>
+        <li>
+          <strong>Mínimo acceso:</strong> cada rango solo puede ver lo que
+          necesita para sus funciones, según lo que se indica en la
+          <a href="#seccion-3">sección 3</a>. Un miembro del equipo no puede ver
+          los datos de cuentas de rango superior al suyo en las secciones donde
+          así se indica.
+        </li>
+        <li>
+          <strong>Registro:</strong> cada consulta al panel de administración
+          queda registrada con la sección consultada, la fecha y la dirección IP
+          de quien la hizo, y cada edición de una cuenta o personaje queda
+          registrada con su valor anterior y nuevo.
+        </li>
+        <li>
+          <strong>Confidencialidad:</strong> los miembros del equipo deben
+          mantener la confidencialidad de lo que ven. No pueden revelar a otros
+          jugadores tu correo, tu IP, tus mensajes privados ni ningún otro dato
+          personal. El incumplimiento de estas reglas es causa de remoción del
+          equipo y de las sanciones que correspondan.
+        </li>
+        <li>
+          <strong>Sesión:</strong> el panel de administración solo funciona con
+          una sesión iniciada en el navegador; los tokens de API nunca dan
+          acceso a datos de administración.
+        </li>
+      </ol>
+
+      <h2 id="seccion-3">
+        3. Qué datos tratamos, para qué, quién los ve y por cuánto tiempo
+      </h2>
+      <p>
+        Para cada categoría indicamos, cuando aplica, qué datos tratamos, para qué
+        los usamos y para qué no, quién los ve y cuándo, y cuánto tiempo los
+        guardamos. Los plazos se resumen en la
+        <a href="#seccion-9">sección 9</a>.
+      </p>
+
+      <h3 id="seccion-3-1">3.1. Datos de la cuenta</h3>
+      <p>
+        <strong>Qué:</strong> nombre de cuenta (ficticio), correo electrónico,
+        contraseña, configuración de la verificación en dos pasos (2FA) y sus
+        códigos de respaldo, fechas de registro y de último acceso, estado de la
+        cuenta (aprobada, pendiente de revisión, sancionada),
+        <a href="/docs/tienda-premium">membresía premium</a>, saldo de Monedas y
+        <a href="/docs/sistema-de-burger-points">BurgerPoints</a>, y la cuenta
+        que te refirió, si la hay.
+      </p>
+      <p>
+        <strong>Para qué:</strong> identificarte, permitirte iniciar sesión,
+        proteger tu cuenta, entregarte lo que compras y aplicar los Términos.
+      </p>
+      <p>
+        <strong>Para qué no:</strong> nadie del equipo puede ver tu contraseña,
+        porque se guarda cifrada con un algoritmo de un solo sentido (bcrypt). El
+        secreto de tu 2FA y tus códigos de respaldo se guardan cifrados y no se
+        muestran en el panel de administración.
+      </p>
+      <p>
+        <strong>Quién y cuándo:</strong> tú, en tu perfil. Game Moderator o
+        superior, en la ficha de tu cuenta, cuando atiende un caso relacionado
+        con ella. Lead Admin o superior puede desactivar tu 2FA si pides
+        recuperar tu cuenta y acreditas ser su titular.
+      </p>
+      <p>
+        <strong>Cuánto tiempo:</strong> mientras tu cuenta exista. Al cerrarla,
+        ver la <a href="#seccion-9">sección 9</a>.
+      </p>
+
+      <h3 id="seccion-3-2">3.2. Correo electrónico</h3>
+      <p>
+        <strong>Qué:</strong> el correo con el que te registras y los cambios de
+        correo que hagas.
+      </p>
+      <p><strong>Para qué:</strong></p>
+      <ol type="a">
+        <li>
+          confirmar tu cuenta, recuperar tu contraseña y confirmar cambios de
+          contraseña;
+        </li>
+        <li>
+          avisarte de eventos de seguridad, como un intento de inicio de sesión
+          con contraseña incorrecta (el aviso incluye la fecha, la IP y el
+          dispositivo del intento);
+        </li>
+        <li>confirmar tus compras;</li>
+        <li>
+          enviarte avisos importantes sobre tu cuenta o el Servicio, como los
+          cambios a esta Política o a los Términos;
+        </li>
+        <li>
+          vincular tu cuenta con tu cuenta del foro (<a
+            href={FORUM}
+            {...ext}>forum.sarp.es</a
+          >), que se identifica por el mismo correo, para sincronizar tu foto,
+          tus grupos y tus sanciones;
+        </li>
+        <li>
+          detectar multicuentas y la evasión de sanciones, comparando tu correo
+          con el de otras cuentas (por ejemplo, correos casi iguales).
+        </li>
+      </ol>
+      <p>
+        <strong>Para qué no:</strong> no te enviamos boletines, noticias ni
+        publicidad por correo, solo los correos de la lista anterior. No lo
+        vendemos, no lo cedemos a terceros para publicidad y no lo mostramos a
+        otros jugadores.
+      </p>
+      <p>
+        <strong>Quién y cuándo:</strong> tú. Game Moderator o superior, en la
+        ficha de tu cuenta, en las búsquedas de cuentas y en la detección de
+        multicuentas, cuando atiende un caso relacionado contigo. Nuestro
+        proveedor de correo (<a href="#seccion-7">sección 7</a>) lo usa solo
+        para entregar los mensajes.
+      </p>
+      <p>
+        <strong>Cuánto tiempo:</strong> mientras tu cuenta exista. Si tu cuenta
+        fue exiliada, el correo se conserva mientras dure el exilio (<a
+          href="#seccion-4">sección 4</a
+        >).
+      </p>
+
+      <h3 id="seccion-3-3">
+        3.3. Dirección IP, dispositivo e historial de conexiones
+      </h3>
+      <p>
+        <strong>Qué:</strong> la dirección IP de cada inicio de sesión en el
+        <a href={UCP} {...ext}>panel de usuario</a> y de cada conexión al servidor
+        de juego; el país, el proveedor de internet y un nivel de riesgo (si la
+        IP corresponde a una VPN, proxy o centro de datos), que obtenemos
+        consultando un servicio externo de reputación de IP (<a
+          href="#seccion-7">sección 7</a
+        >); el navegador y sistema operativo (agente de usuario) cuando usas el
+        panel; la fecha y hora; y el personaje con el que entras al juego.
+        También guardamos la IP en algunas acciones concretas: votar en
+        elecciones, rendir la
+        <a href="/docs/sistema-de-certificacion">certificación</a>, canjear
+        códigos de recompensa, cobrar premios de referidos, enviar regalos en
+        <a href={BLEETER}>Bleeter</a>, destacar publicaciones del Marketplace, y
+        en los registros de sanciones.
+      </p>
+      <p><strong>Para qué:</strong></p>
+      <ol type="a">
+        <li>proteger tu cuenta y avisarte de accesos sospechosos;</li>
+        <li>
+          bloquear el registro y la conexión al juego desde VPN, proxies o IP de
+          alto riesgo, salvo las excepciones que autorice el equipo (<a
+            href="#seccion-5">sección 5</a
+          >);
+        </li>
+        <li>
+          detectar multicuentas y la evasión de sanciones, comparando las IP y
+          redes desde las que se conectan las cuentas;
+        </li>
+        <li>
+          evitar abusos en las votaciones, los códigos de recompensa, los
+          referidos y otros beneficios limitados a una vez por persona;
+        </li>
+        <li>
+          investigar fraudes, ataques y accesos no autorizados, y limitar la
+          cantidad de peticiones para proteger el Servicio.
+        </li>
+      </ol>
+      <p>
+        <strong>Para qué no:</strong> no usamos tu IP para ubicarte con precisión
+        (solo obtenemos el país), no la mostramos a otros jugadores, no la
+        vendemos, no la usamos para publicidad y no la enviamos a herramientas
+        de inteligencia artificial.
+      </p>
+      <p>
+        <strong>Quién y cuándo:</strong> tú puedes ver tu propio historial de
+        conexiones en el panel de usuario. Game Moderator o superior puede ver
+        la IP, el país, el proveedor, el dispositivo y el historial de
+        conexiones de una cuenta cuando investiga un caso. Lead Admin o superior
+        también puede verlos en los registros completos del servidor de juego,
+        que incluyen la IP de cada conexión.
+      </p>
+      <p>
+        <strong>Cuánto tiempo:</strong> el historial de conexiones y las IP de
+        las acciones anteriores se guardan 24 meses. Las IP asociadas a una
+        sanción vigente o a un exilio se conservan mientras la sanción exista (<a
+          href="#seccion-4">sección 4</a
+        >).
+      </p>
+
+      <h3 id="seccion-3-4">3.4. Discord</h3>
+      <p>
+        <strong>Qué:</strong> si vinculas tu cuenta de Discord (con los permisos
+        "identify", "guilds" y "email"), recibimos y guardamos tu ID de
+        Discord, nombre de usuario, nombre visible y avatar; tu correo de
+        Discord y si está verificado; el idioma de tu Discord y si tienes
+        activada su verificación en dos pasos; la lista de servidores de Discord
+        en los que estás (nombre e identificador) y si eres dueño de alguno; y
+        los tokens de acceso que Discord nos entrega para actualizar estos
+        datos. Cada vez que esos datos cambian, guardamos una copia para
+        mantener un historial de vinculaciones.
+      </p>
+      <p><strong>Para qué:</strong></p>
+      <ol type="a">
+        <li>permitirte iniciar sesión con Discord, si lo activas;</li>
+        <li>
+          asignarte automáticamente los roles del
+          <a href={DISCORD} {...ext}>servidor de Discord de SARP</a> (miembro,
+          premium, donador, equipo, líder de facción, dueño de mascota, entre
+          otros) y, a los miembros del equipo, su apodo;
+        </li>
+        <li>
+          comprobar que estás en el servidor de Discord de SARP, requisito para
+          vincular la cuenta y para algunas funciones (elecciones, referidos,
+          publicar en <a href={BLEETER}>Bleeter</a>);
+        </li>
+        <li>
+          detectar multicuentas y la evasión de sanciones: comparamos tu ID de
+          Discord, tu correo de Discord y los servidores de Discord que compartes
+          con otras cuentas;
+        </li>
+        <li>
+          revisar el registro de moderación del servidor de Discord de SARP
+          asociado a tus cuentas de Discord, cuando se investiga un caso.
+        </li>
+      </ol>
+      <p>
+        <strong>Para qué no:</strong> no leemos tus mensajes de Discord fuera del
+        servidor de SARP, no publicamos en tu nombre, no te agregamos a otros
+        servidores y no usamos la lista de tus servidores para nada distinto de
+        la detección de multicuentas.
+      </p>
+      <p>
+        <strong>Quién y cuándo:</strong> cualquier jugador puede ver tu perfil
+        público de Discord (nombre y avatar) en tu perfil del
+        <a href={UCP} {...ext}>panel de usuario</a>. Game Moderator o superior
+        puede ver tu ID y correo de Discord, el historial de vinculaciones y el
+        registro de moderación del servidor de Discord de SARP, cuando investiga
+        un caso. La lista de tus servidores solo la usan los sistemas de
+        detección de multicuentas; ninguna vista del panel la muestra.
+      </p>
+      <p>
+        <strong>Cuánto tiempo:</strong> mientras tu cuenta tenga Discord
+        vinculado. Si lo desvinculas, borramos los tokens de acceso y los datos
+        de Discord de tu cuenta, pero conservamos el historial de vinculaciones
+        durante 24 meses, o mientras dure una sanción o un exilio, para prevenir
+        la evasión de sanciones.
+      </p>
+
+      <h3 id="seccion-3-5">3.5. Personajes y actividad en el juego</h3>
+      <p>
+        <strong>Qué:</strong> tus personajes y todo lo que ocurre con ellos en el
+        juego, como su nombre, edad y aspecto ficticios, dinero, propiedades, vehículos,
+        inventario, facción, habilidades, horas jugadas, transacciones del
+        juego, y los registros que genera el servidor (por ejemplo, muertes,
+        robos, movimientos de dinero, objetos, multas, arrestos y sanciones).
+      </p>
+      <p>
+        <strong>Para qué:</strong> hacer funcionar el juego, mantener la
+        economía, moderar, resolver reportes y generar estadísticas.
+      </p>
+      <p>
+        <strong>Para qué no:</strong> no vinculamos la información de tus
+        personajes con tu identidad real.
+      </p>
+      <p>
+        <strong>Quién y cuándo:</strong> Game Moderator o superior puede ver los
+        registros del juego cuando investiga un caso; Senior Admin o superior
+        puede editar personajes. Los líderes de facción ven los registros de su
+        facción (banco y radio). Las facciones policiales y judiciales ven la
+        información del rol policial (multas, arrestos, órdenes, vehículos,
+        llamadas de emergencia), que es información ficticia del mundo de rol.
+        Lo que ven otros jugadores está en la <a href="#seccion-6">sección 6</a
         >.
       </p>
-
-      <h2>Qué datos se recogen en esta web</h2>
       <p>
-        gta-rol.com es una web informativa: no tiene formularios ni cuentas de
-        usuario. El registro en el servidor se hace en
-        <a href="https://ucp.sarp.es" target="_blank" rel="noopener"
-          >ucp.sarp.es</a
-        >, que tiene sus propias condiciones. Aquí solo se tratan datos técnicos
-        de navegación a través de los servicios que se describen a continuación.
+        <strong>Cuánto tiempo:</strong> mientras el personaje exista. Los
+        registros del juego, 24 meses.
       </p>
 
-      <h2>Cookies y servicios de terceros</h2>
+      <h3 id="seccion-3-6">3.6. Chats y mensajes (registros de chat)</h3>
+      <p><strong>Qué:</strong></p>
+      <ol type="a">
+        <li>
+          en el juego: el servidor registra cada comando que usas con su texto
+          completo, lo que incluye los mensajes privados (/mp), los mensajes del
+          teléfono (/w y SMS), las radios, el chat de facción, el
+          chat fuera de personaje, los anuncios, los reportes y las dudas. Los
+          comandos quedan en un registro diario del servidor, y varios de estos
+          mensajes también se guardan en la base de datos. Lo que dices en el
+          chat común, sin comando, no se registra, salvo cuando lo procesa una
+          herramienta de inteligencia artificial (la corrección automática de
+          texto o un NPC conversacional; <a href="#seccion-3-13"
+            >sección 3.13</a
+          >).
+        </li>
+        <li>
+          en la web: los mensajes del chat de <a href={BLEETER}>Bleeter</a>, que
+          son las mismas conversaciones que los mensajes /w del juego. Las
+          respuestas de los tickets se describen en la
+          <a href="#seccion-3-8">sección 3.8</a>.
+        </li>
+      </ol>
+      <p>
+        Si borras un mensaje del chat de Bleeter, deja de verse para ti y para
+        la otra persona y sus imágenes se eliminan, pero el texto se conserva
+        para moderación durante el plazo indicado abajo.
+      </p>
+      <p>
+        <strong>Para qué:</strong> investigar reportes, denuncias, tickets y
+        apelaciones; detectar trampas, acoso, amenazas, estafas y comercio con
+        dinero real; respaldar con pruebas las sanciones; y resolver disputas
+        entre jugadores.
+      </p>
+      <p>
+        <strong>Para qué no:</strong> los mensajes no se leen de forma rutinaria
+        ni por curiosidad, no se publican, no se comparten con otros jugadores,
+        no se usan para publicidad y no se usan para entrenar modelos de
+        inteligencia artificial.
+      </p>
+      <p>
+        <strong>Quién y cuándo:</strong> solo cuando hay un reporte, un
+        <a href={TICKETS}>ticket</a>, una denuncia, una apelación o una
+        investigación de un incumplimiento:
+      </p>
       <ul>
         <li>
-          <strong>Google Analytics 4</strong> (Google Ireland Ltd.): medición de
-          audiencia. Registra páginas vistas, clics en botones y datos agregados
-          del dispositivo y la ubicación aproximada, con la dirección IP anonimizada.
-          Se usa para saber qué secciones interesan y mejorar la web.
+          Game Moderator o superior: SMS, chat de Bleeter, chat de facción,
+          radios, reportes, dudas y anuncios. Los mensajes privados (/mp) solo
+          entre cuentas de rango igual o inferior al suyo.
         </li>
         <li>
-          <strong>Google AdSense</strong> (Google Ireland Ltd.): publicidad que ayuda
-          a costear el servidor. Google puede usar cookies para mostrar anuncios
-          personalizados según tu navegación, o anuncios no personalizados si no
-          das tu consentimiento. Puedes gestionar la personalización en
-          <a
-            href="https://adssettings.google.com"
-            target="_blank"
-            rel="noopener">adssettings.google.com</a
-          >. Más información sobre cómo Google usa los datos en
-          <a
-            href="https://policies.google.com/technologies/partner-sites"
-            target="_blank"
-            rel="noopener">policies.google.com/technologies/partner-sites</a
-          >.
+          Lead Admin o superior: el registro diario completo del servidor de
+          juego.
         </li>
         <li>
-          <strong>Bunny CDN</strong> (BunnyWay d.o.o., Eslovenia): alojamiento y
-          entrega de la web. Como cualquier servidor web, guarda registros técnicos
-          temporales (dirección IP, navegador, página solicitada) por seguridad.
+          Los líderes de facción ven las radios de su facción, que forman parte
+          del rol.
         </li>
       </ul>
       <p>
-        Si resides en el Espacio Económico Europeo o en el Reino Unido, al
-        entrar verás un aviso para aceptar o rechazar las cookies publicitarias.
-        Puedes cambiar tu elección en cualquier momento desde ese mismo aviso o
-        borrando las cookies del navegador.
+        <strong>Cuánto tiempo:</strong> los mensajes del juego, incluido el
+        registro diario del servidor, 12 meses. Los mensajes del chat de Bleeter
+        (incluidos los /w del juego) se conservan hasta que los borras, y el
+        texto de los mensajes borrados, 12 meses. Los mensajes que sirven de
+        prueba en un reporte, un ticket o una sanción se conservan mientras la cuenta exista.
       </p>
 
-      <h2>Enlaces externos</h2>
+      <h3 id="seccion-3-7">3.7. Bleeter</h3>
       <p>
-        La web enlaza a servicios propios de la comunidad (sarp.es, foro, panel
-        de usuario) y a terceros (Discord, GitHub, Steam, SA-MP, open.mp). Cada
-        uno tiene su propia política de privacidad.
+        <strong>Qué:</strong> tu perfil, publicaciones, historias, fotos y
+        videos, comentarios, seguidores, reacciones, publicaciones del
+        Marketplace, conversaciones del chat y tu última conexión.
+      </p>
+      <p>
+        <strong>Para qué:</strong> hacer funcionar
+        <a href={BLEETER}>Bleeter</a> y moderarlo.
+      </p>
+      <p>
+        <strong>Qué es público:</strong> las publicaciones e historias de un
+        perfil público las ve cualquier persona en Bleeter, y se reenvían al
+        canal de Bleeter del <a href={DISCORD} {...ext}>Discord de SARP</a>. Si
+        tu cuenta de Bleeter es privada, tu contenido solo lo ven tus seguidores
+        aprobados (salvo tus respuestas a publicaciones de otras personas). Las
+        fotos y videos se guardan en un almacenamiento público: quien tenga el
+        enlace directo de un archivo puede abrirlo. Las fotos se procesan para
+        quitarles los metadatos (como la ubicación de la cámara); los videos y
+        GIF se guardan tal cual los subes, con sus metadatos. Cualquier
+        personaje puede ver tu última conexión en Bleeter (si estás en línea o
+        cuándo te conectaste por última vez), salvo los personajes que
+        silenciaste.
+      </p>
+      <p>
+        <strong>Quién y cuándo (equipo):</strong> Helper o superior modera
+        publicaciones, historias y el Marketplace cuando hay reportes. Game
+        Moderator o superior puede ver el chat de Bleeter según la
+        <a href="#seccion-3-6">sección 3.6</a>.
+      </p>
+      <p>
+        <strong>Cuánto tiempo:</strong> tu contenido se conserva hasta que lo
+        borras. Las fotos y videos de una publicación borrada se eliminan a los
+        30 días, y los de una historia, a los 8 días. El texto de lo borrado se
+        conserva 12 meses para moderación.
       </p>
 
-      <h2>Tus derechos</h2>
+      <h3 id="seccion-3-8">3.8. Tickets y soporte</h3>
       <p>
-        Puedes solicitar acceso, rectificación o supresión de tus datos, y
-        oponerte a su tratamiento, contactando por los medios indicados arriba.
-        Si consideras que el tratamiento no es correcto, puedes reclamar ante la
-        autoridad de protección de datos de tu país.
+        <strong>Qué:</strong> el título, la categoría, los mensajes, los archivos
+        adjuntos y el historial de ediciones de cada
+        <a href={TICKETS}>ticket</a>.
+      </p>
+      <p>
+        <strong>Para qué:</strong> atender tu solicitud y llevar registro de lo
+        resuelto.
+      </p>
+      <p>
+        <strong>Quién y cuándo:</strong> el equipo que atiende la categoría y el
+        nivel del ticket (desde Helper, más los equipos de facciones,
+        propiedades y anti-trampas en sus categorías). Al crear un ticket se
+        avisa a un canal privado del equipo en Discord con su título, su
+        categoría y tu nombre de cuenta. Los adjuntos se guardan en un
+        almacenamiento privado y solo se abren con enlaces temporales de
+        alrededor de una hora.
+      </p>
+      <p>
+        <strong>Cuánto tiempo:</strong> 24 meses desde que se cierra el ticket.
       </p>
 
-      <h2>Cambios</h2>
+      <h3 id="seccion-3-9">3.9. Notas administrativas y pruebas de sanciones</h3>
       <p>
-        Esta política puede actualizarse cuando cambien los servicios que usa la
-        web. La fecha de la última revisión aparece al principio.
+        <strong>Qué:</strong> notas que el equipo escribe sobre una cuenta
+        (texto, gravedad y archivos), notas automáticas de los sistemas de
+        detección, y las pruebas (imágenes y videos) de las expulsiones y
+        cárceles administrativas.
+      </p>
+      <p>
+        <strong>Para qué:</strong> llevar el historial de moderación, respaldar
+        las sanciones con pruebas y permitir que otros miembros del equipo
+        revisen un caso.
+      </p>
+      <p>
+        <strong>Quién y cuándo:</strong> Game Moderator o superior, cuando
+        investiga un caso o revisa una apelación. Las pruebas se guardan en un
+        almacenamiento privado y solo se abren con enlaces temporales de
+        alrededor de una hora.
+      </p>
+      <p>
+        <strong>Cuánto tiempo:</strong> mientras la cuenta exista (ver también la
+        <a href="#seccion-9-3">sección 9.3</a>).
+      </p>
+
+      <h3 id="seccion-3-10">3.10. Compras y pagos</h3>
+      <p>
+        <strong>Qué:</strong> producto, monto, moneda, método de pago, estado,
+        fecha y, si es un regalo, la cuenta que lo recibe. Del pago
+        guardamos los datos que nos devuelve el proveedor de pago (nombre, correo, identificador y país
+        del pagador, montos e identificador de la transacción). Nunca recibimos ni guardamos los datos de tu tarjeta.
+        {/* Proveedor de pago aún sin publicar: dLocal Go (Uruguay). Texto con nombre: "Del pago con dLocal Go guardamos los datos que nos devuelve (…)". */}
+      </p>
+      <p>
+        <strong>Para qué:</strong> entregarte lo que compras, enviarte la
+        confirmación, atender reclamos, contracargos y fraudes, cumplir nuestras
+        obligaciones tributarias y aplicar los beneficios que dependen de tus compras (por ejemplo, requisitos de membresías y roles de donador).
+      </p>
+      <p>
+        <strong>Para qué no:</strong> no mostramos tus montos a otros jugadores.
+        Ten en cuenta que algunos beneficios hacen visible que compraste (por
+        ejemplo, el rol de donador o premium en Discord, la membresía Élite para quienes más han
+        gastado y la foto del foro de los compradores recientes en
+        la <a href={SHOP} {...ext}>Tienda</a>; ver
+        <a href="#seccion-6">sección 6</a>).
+      </p>
+      <p>
+        <strong>Quién y cuándo:</strong> tú, en tu historial de compras. Senior
+        Admin o superior puede ver el historial de compras de una cuenta
+        (producto, monto, estado y método) y su total gastado, cuando atiende un
+        reclamo o un caso. Solo la cuenta del propietario de SARP puede ver los
+        datos del pagador y los reportes de ingresos.
+        {/* Proveedor de pago aún sin publicar: dLocal Go (Uruguay). Texto con nombre: "los datos del pagador de dLocal Go". */}
+      </p>
+      <p>
+        <strong>Cuánto tiempo:</strong> el plazo que exige la ley tributaria (en
+        general, seis años).
+      </p>
+
+      <h3 id="seccion-3-11">3.11. Skins y archivos que subes</h3>
+      <p>
+        <strong>Qué:</strong> los archivos de skins y modelos (.dff y .txd),
+        fotos y videos, y adjuntos de tickets.
+      </p>
+      <p>
+        <strong>Para qué:</strong> revisarlos, publicarlos y distribuirlos según
+        los <a href="/terminos">Términos</a>.
+      </p>
+      <p>
+        <strong>Importante:</strong> para detectar código malicioso, los archivos
+        de skins se envían a VirusTotal, un servicio de análisis antivirus de
+        Google, que los conserva y puede compartirlos con la comunidad de
+        seguridad informática. No subas skins que contengan información que no
+        quieras compartir. Las skins aprobadas se distribuyen a todos los
+        jugadores y quedan en servidores de distribución públicos (ver
+        <a href="/terminos#seccion-4-2">sección 4.2 de los Términos</a>).
+      </p>
+      <p>
+        <strong>Cuánto tiempo:</strong> mientras la skin esté activa. Al
+        eliminarse, deja de distribuirse; SARP conserva una copia del archivo
+        durante 12 meses para atender reclamos.
+      </p>
+
+      <h3 id="seccion-3-12">
+        3.12. Formularios, postulaciones, votaciones y certificación
+      </h3>
+      <p>
+        <strong>Formularios y postulaciones:</strong> tus respuestas, y los datos
+        que el formulario completa por ti (nombre de cuenta, nombre de usuario
+        de Discord y país). Las ven Senior Admin o superior y quienes evalúan
+        ese formulario. Se conservan 24 meses.
+      </p>
+      <p>
+        <strong>Votaciones:</strong> guardamos tu voto junto con tu cuenta y tu
+        IP solo para impedir votos duplicados. Nadie del equipo puede ver por
+        quién votaste desde el panel; solo se publican los totales. Los votos se
+        eliminan antes de la elección siguiente.
+      </p>
+      <p>
+        <strong
+          ><a href="/docs/sistema-de-certificacion">Certificación</a>:</strong
+        > tus intentos, respuestas, resultado e IP, para aplicar el límite de intentos.
+        Se conservan mientras la cuenta exista; la IP, 24 meses.
+      </p>
+
+      <h3 id="seccion-3-13">3.13. Inteligencia artificial</h3>
+      <p>
+        Usamos modelos de inteligencia artificial del proveedor Groq (<a
+          href="#seccion-7">sección 7</a
+        >) para:
+      </p>
+      <ol type="a">
+        <li>
+          los NPC conversacionales del juego: los mensajes que les escribes y
+          los nombres de los personajes de la conversación;
+        </li>
+        <li>
+          la corrección automática de texto en el juego: lo que escribes en los
+          chats de tu personaje, mientras la corrección está activada. Puedes
+          activarla o desactivarla con el comando /panel del juego; en las cuentas que no han aprobado
+          la certificación está siempre activada;
+        </li>
+        <li>
+          validar anuncios de <a href={BLEETER}>Bleeter</a>: el texto del
+          anuncio;
+        </li>
+        <li>
+          generar descripciones de personajes: los atributos ficticios del
+          personaje;
+        </li>
+        <li>
+          el asistente de soporte (en el <a href={UCP} {...ext}>panel</a> y en
+          <a href={DISCORD} {...ext}>Discord</a>): las preguntas y mensajes que
+          le envías;
+        </li>
+        <li>
+          la detección de multicuentas y exiliados: nombre de cuenta, nombres de
+          Discord, nombres de personajes, la parte de tu correo antes de la @ y
+          el tipo de proveedor de correo, países, idioma de Discord, nombres de
+          servidores de Discord compartidos y notas administrativas. Nunca
+          enviamos tus IP ni tu correo completo.
+        </li>
+      </ol>
+      <p>
+        Guardamos cada consulta y su respuesta, asociadas a tu cuenta, para
+        controlar costos y revisar errores, durante 6 meses.
+      </p>
+      <p>
+        <strong>Para qué no:</strong> no usamos tus datos para entrenar modelos
+        de inteligencia artificial. La inteligencia artificial no aplica
+        sanciones por sí sola (<a href="#seccion-5">sección 5</a>).
+      </p>
+
+      <h3 id="seccion-3-14">3.14. Tokens de API</h3>
+      <p>
+        Si generas un token de API, registramos cada petición hecha con él
+        (fecha, ruta, IP y agente de usuario) para seguridad y para detectar
+        abusos. Solo lo consulta Developer o superior, ante un incidente. Se conserva 90
+        días.
+      </p>
+
+      <h2 id="seccion-4">4. Sanciones de bloqueo y datos que conservamos</h2>
+      <p>
+        Cuando se aplica una sanción de bloqueo, guardamos un registro con el
+        motivo, las fechas, quién la aplicó (o si la aplicó un sistema
+        automático), la IP de la cuenta en ese momento y las pruebas. Cada tipo
+        de bloqueo funciona así:
+      </p>
+
+      <h3 id="seccion-4-1">4.1. Expulsión temporal</h3>
+      <p>
+        La cuenta no puede usarse (ni en el juego ni en el
+        <a href={UCP} {...ext}>panel de usuario</a>) hasta que termine la
+        sanción. Usar o crear otra cuenta para evadirla se sanciona. El registro
+        de la expulsión y sus pruebas se conservan como parte del historial de
+        la cuenta.
+      </p>
+
+      <h3 id="seccion-4-2">4.2. Expulsión permanente</h3>
+      <p>
+        La cuenta sancionada queda bloqueada para siempre, pero puedes crear una
+        cuenta nueva y empezar de cero. Como cada correo solo puede usarse en
+        una cuenta, la cuenta nueva necesita otro correo. Si vinculas a la
+        cuenta nueva el mismo Discord, se desvincula de la cuenta expulsada. El
+        registro de la expulsión, sus pruebas y los datos de la cuenta expulsada
+        se conservan para mantener el historial de moderación y detectar si la
+        persona vuelve a incumplir. Las skins de una cuenta con expulsión
+        permanente se retiran a los 14 días.
+      </p>
+
+      <h3 id="seccion-4-3">4.3. Exilio</h3>
+      <p>
+        Es la sanción más grave: la cuenta sancionada y las cuentas vinculadas a
+        ella (su "red") quedan bloqueadas, y la persona no puede crear ni usar
+        ninguna cuenta nueva. Para hacer cumplir el exilio conservamos, mientras
+        dure, los datos que permiten reconocer a la persona si vuelve: las IP y
+        redes desde las que se conectó, sus dispositivos, sus correos, sus datos
+        de Discord (ID, correo, nombres y servidores) y los nombres de sus
+        cuentas y personajes. Con ellos, nuestros sistemas comparan cada cuenta
+        nueva o cada inicio de sesión con las redes exiliadas.
+      </p>
+
+      <h3 id="seccion-4-4">4.4. Cuentas pendientes de revisión</h3>
+      <p>
+        Si nuestros sistemas detectan que una cuenta probablemente pertenece a
+        una persona exiliada, la cuenta queda pendiente de revisión: no puede
+        usar el <a href={UCP} {...ext}>panel de usuario</a> hasta que un miembro
+        del equipo revise el caso y decida. Si crees que hubo un error,
+        escríbenos a <a href={`mailto:${mail}`}>{mail}</a>.
+      </p>
+
+      <h3 id="seccion-4-5">4.5. Revisión de sanciones</h3>
+      <p>
+        Puedes solicitar la revisión de cualquier sanción en el
+        <a href={FORUM} {...ext}>foro</a> o escribiendo a <a href={`mailto:${mail}`}>{mail}</a>.
+        Las sanciones aplicadas por el sistema anti-trampas se revisan por el
+        equipo anti-trampas.
+      </p>
+
+      <h2 id="seccion-5">5. Decisiones automatizadas</h2>
+      <p>Algunas decisiones las toma un sistema automático:</p>
+      <ol type="a">
+        <li>
+          <strong>Bloqueo de VPN y proxies:</strong> el registro de cuentas y la
+          conexión al juego se bloquean si la IP es de una VPN, proxy o centro de
+          datos de alto riesgo. El equipo puede autorizar excepciones para la
+          conexión al juego.
+        </li>
+        <li>
+          <strong>Alertas de multicuenta:</strong> después de cada inicio de
+          sesión, el sistema compara tu cuenta con otras (IP, correo y Discord) y
+          genera alertas para el equipo. Las alertas no sancionan por sí solas.
+        </li>
+        <li>
+          <strong>Detección de exiliados:</strong> el sistema, apoyado por
+          inteligencia artificial, puede dejar una cuenta pendiente de revisión
+          (<a href="#seccion-4-4">sección 4.4</a>). La decisión final la toma
+          una persona del equipo.
+        </li>
+        <li>
+          <strong>Anti-trampas del juego:</strong> puede expulsar a un jugador
+          automáticamente al detectar trampas. Puedes pedir la revisión (<a
+            href="#seccion-4-5">sección 4.5</a
+          >).
+        </li>
+        <li>
+          <strong>Otros:</strong> el análisis automático de skins, la revisión
+          de anuncios de <a href={BLEETER}>Bleeter</a>, la liberación de
+          propiedades y la eliminación de skins por inactividad.
+        </li>
+      </ol>
+      <p>
+        Siempre puedes pedir que una persona del equipo revise una decisión
+        automatizada que te afecte, escribiendo a
+        <a href={`mailto:${mail}`}>{mail}</a>.
+      </p>
+
+      <h2 id="seccion-6">6. Qué pueden ver otros jugadores</h2>
+      <p>
+        Nunca mostramos a otros jugadores tu correo, tu IP, tus mensajes
+        privados ni tus datos de pago. Sí pueden ver:
+      </p>
+      <ol type="a">
+        <li>
+          <strong
+            >En tu perfil de cuenta del
+            <a href={UCP} {...ext}>panel de usuario</a> (jugadores con cuenta
+            aprobada):</strong
+          > nombre de cuenta, rango, fechas de registro y de último acceso, membresía
+          premium, tu perfil público de Discord y del
+          <a href={FORUM} {...ext}>foro</a>, tu país, tus personajes y tu
+          historial de expulsiones, cárceles administrativas y cambios
+          de nombre.
+        </li>
+        <li>
+          <strong>En la ficha de un personaje:</strong> nombre, nivel, imagen, la
+          cuenta a la que pertenece, sus propiedades, sus vehículos (sin
+          matrícula) y sus antecedentes policiales del rol.
+        </li>
+        <li>
+          <strong>Quién está conectado:</strong> los jugadores con sesión ven los
+          nombres de cuenta que usaron el panel en las últimas 4 horas.
+        </li>
+        <li>
+          <strong>Referidos:</strong> si alguien se registró con tu código, ves
+          su nombre de cuenta, su foto y nombre del foro, su Discord, si está
+          conectado, su fecha de registro y su último acceso. Si te registraste
+          con el código de otra persona, esa persona ve esos mismos datos tuyos.
+        </li>
+        <li>
+          <strong><a href={BLEETER}>Bleeter</a>:</strong> lo descrito en la
+          <a href="#seccion-3-7">sección 3.7</a>.
+        </li>
+        <li>
+          <strong><a href={SHOP} {...ext}>Tienda</a>:</strong> si compraste un
+          producto, tu foto del foro puede aparecer entre los compradores
+          recientes de ese producto.
+        </li>
+        <li>
+          <strong>Discord:</strong> tus roles en el
+          <a href={DISCORD} {...ext}>servidor de Discord de SARP</a> (por
+          ejemplo, premium o donador) y los anuncios automáticos (movimientos de
+          facción con nombres de personajes, publicaciones públicas de Bleeter y
+          publicaciones destacadas del foro).
+        </li>
+        <li>
+          Las acciones del equipo de administración se muestran con el nombre de
+          cuenta de quien las hizo.
+        </li>
+      </ol>
+
+      <h2 id="seccion-7">7. Con quién compartimos tus datos</h2>
+      <p>
+        No vendemos ni arrendamos tus datos personales. Los compartimos solo con
+        proveedores que nos prestan servicios (encargados de tratamiento), que
+        solo pueden usarlos para prestarnos ese servicio:
+      </p>
+      <ul>
+        <li>
+          <strong>OVHcloud (EE. UU.):</strong> servidores donde funcionan el juego, el panel
+          de usuario, el foro y las bases de datos.
+        </li>
+        <li>
+          <strong>Discord (EE. UU.):</strong> vinculación de cuentas, roles y
+          avisos.
+        </li>
+        {/* Proveedor de pago aún sin publicar: dLocal Go (Uruguay). Entrada con nombre: "dLocal Go (Uruguay): procesamiento de pagos." */}
+        <li><strong>Proveedor de pago:</strong> procesamiento de pagos.</li>
+        <li><strong>Proton (Suiza):</strong> envío de correos electrónicos.</li>
+        <li>
+          <strong>Backblaze (EE. UU.):</strong> almacenamiento de archivos (skins,
+          fotos, adjuntos, pruebas) y de copias de seguridad; recibe tu IP cuando la
+          <a href="/skins">galería de skins</a> de gta-rol.com descarga los modelos.
+        </li>
+        <li>
+          <strong>Bunny.net (Eslovenia, con servidores en varios países):</strong>
+          alojamiento del sitio principal y distribución de archivos públicos.
+        </li>
+        <li>
+          <strong>Cloudflare (EE. UU.):</strong> protección y entrega del sitio
+          web; recibe tu IP al conectarte.
+        </li>
+        <li>
+          <strong>Groq (EE. UU.):</strong> inteligencia artificial (<a
+            href="#seccion-3-13">sección 3.13</a
+          >).
+        </li>
+        <li>
+          <strong>VirusTotal, de Google (EE. UU.):</strong> análisis antivirus de
+          skins (<a href="#seccion-3-11">sección 3.11</a>).
+        </li>
+        <li>
+          <strong>Google (Irlanda y EE. UU.):</strong> medición de visitas y
+          publicidad en el sitio principal, gta-rol.com (<a href="#seccion-8"
+            >sección 8</a
+          >).
+        </li>
+        <li>
+          <strong>IP Hub (EE. UU.):</strong> consulta de reputación de direcciones IP;
+          recibe tu IP.
+        </li>
+        <li>
+          <strong>jsDelivr (EE. UU.):</strong> entrega de algunos íconos del panel de
+          usuario; recibe tu IP al cargarlo.
+        </li>
+      </ul>
+      <p>
+        Como varios de estos proveedores están fuera de Chile, tus datos se
+        transfieren a otros países. Elegimos proveedores con medidas de
+        seguridad adecuadas.
+      </p>
+      <p>
+        También podemos entregar datos cuando una ley o una autoridad competente
+        lo exija, para proteger los derechos y la seguridad de SARP o de los
+        jugadores, y, si SARP se reorganiza o vende el Servicio, al nuevo
+        responsable, que seguirá obligado por esta Política.
+      </p>
+
+      <h2 id="seccion-8">8. Cookies y almacenamiento en tu navegador</h2>
+
+      <h3 id="seccion-8-1">8.1. Panel de usuario (ucp.sarp.es)</h3>
+      <p>
+        El <a href={UCP} {...ext}>panel de usuario</a> usa solo las cookies
+        necesarias para funcionar:
+      </p>
+      <ul>
+        <li>
+          <code>session</code>: mantiene tu sesión iniciada; dura 24 horas, o 30
+          días si eliges "recordarme".
+        </li>
+        <li>
+          <code>discord_login_state</code>: protege el inicio de sesión con
+          Discord; dura 10 minutos.
+        </li>
+      </ul>
+      <p>
+        También guarda en tu navegador preferencias y borradores (por ejemplo,
+        el modo de vista o un mensaje sin enviar), que no salen de tu equipo. En
+        el panel de usuario no hay publicidad ni herramientas de analítica o
+        seguimiento de terceros.
+      </p>
+
+      <h3 id="seccion-8-2">8.2. Sitio principal (gta-rol.com)</h3>
+      <p>
+        El sitio principal es informativo y no tiene cuentas de usuario. Usa dos
+        servicios de Google:
+      </p>
+      <ul>
+        <li>
+          <strong>Google Analytics</strong>, para medir las visitas: páginas
+          vistas, clics en botones y datos agregados del dispositivo y la
+          ubicación aproximada. Lo usamos para saber qué secciones interesan y
+          mejorar el sitio.
+        </li>
+        <li>
+          <strong>Google AdSense</strong>, para mostrar anuncios que ayudan a
+          costear el servidor. Google puede usar cookies para mostrarte anuncios
+          personalizados según tu navegación. Puedes gestionar la
+          personalización en
+          <a href="https://adssettings.google.com" {...ext}
+            >adssettings.google.com</a
+          >, y ver cómo usa Google estos datos en
+          <a href="https://policies.google.com/technologies/partner-sites" {...ext}
+            >policies.google.com/technologies/partner-sites</a
+          >.
+        </li>
+      </ul>
+      <p>
+        Si estás en el Espacio Económico Europeo o en el Reino Unido, al entrar
+        verás un aviso para aceptar o rechazar las cookies publicitarias. En
+        cualquier caso, puedes borrar o bloquear estas cookies desde tu
+        navegador. Estos servicios no reciben los datos de tu cuenta de SARP. La
+        <a href="/skins">galería de skins</a> descarga los modelos directamente
+        desde Backblaze, que recibe tu IP (<a href="#seccion-7">sección 7</a>).
+      </p>
+
+      <h2 id="seccion-9">
+        9. Cuánto tiempo guardamos tus datos y qué no eliminamos
+      </h2>
+
+      <h3 id="seccion-9-1">9.1. Plazos</h3>
+      <ul>
+        <li>
+          <strong>Datos de la cuenta, correo y personajes:</strong> mientras la
+          cuenta exista.
+        </li>
+        <li>
+          <strong
+            >Historial de conexiones (IP, dispositivo, país) y las IP de acciones
+            concretas:</strong
+          > 24 meses.
+        </li>
+        <li>
+          <strong>Datos de Discord:</strong> mientras estén vinculados; el
+          historial de vinculaciones, 24 meses después.
+        </li>
+        <li>
+          <strong>Mensajes del juego y registro diario del servidor:</strong> 12
+          meses.
+        </li>
+        <li>
+          <strong>Chat de Bleeter y demás contenido de Bleeter:</strong> hasta
+          que lo borras; el texto de lo borrado, 12 meses, y sus fotos y videos, 30
+          días (8 días si eran de una historia).
+        </li>
+        <li><strong>Registros del juego:</strong> 24 meses.</li>
+        <li><strong>Tickets:</strong> 24 meses desde su cierre.</li>
+        <li><strong>Formularios y postulaciones:</strong> 24 meses.</li>
+        <li><strong>Votos:</strong> hasta antes de la elección siguiente.</li>
+        <li>
+          <strong>Certificación:</strong> mientras la cuenta exista; la IP, 24
+          meses.
+        </li>
+        <li>
+          <strong>Consultas a la inteligencia artificial:</strong> 6 meses.
+        </li>
+        <li><strong>Peticiones de tokens de API:</strong> 90 días.</li>
+        <li><strong>Archivos de skins eliminadas:</strong> 12 meses.</li>
+        <li>
+          <strong>Compras:</strong> el plazo que exige la ley tributaria (en
+          general, seis años).
+        </li>
+        <li>
+          <strong>Registros de sanciones, pruebas y notas:</strong> mientras la
+          cuenta exista.
+        </li>
+        <li>
+          <strong>Datos necesarios para hacer cumplir un exilio:</strong> mientras
+          el exilio esté vigente.
+        </li>
+        <li>
+          <strong>Copias de seguridad:</strong> los datos eliminados pueden
+          permanecer en las copias de seguridad de la base de datos hasta que
+          esas copias se renuevan, y no se usan para ningún otro fin.
+        </li>
+      </ul>
+
+      <h3 id="seccion-9-2">9.2. Cierre de la cuenta y eliminación de tus datos</h3>
+      <p>
+        Puedes pedir el cierre de tu cuenta y la eliminación o anonimización de
+        tus datos personales escribiendo a <a href={`mailto:${mail}`}>{mail}</a>
+        desde el correo registrado en tu cuenta o mediante un
+        <a href={TICKETS}>ticket</a>. Podemos pedirte que acredites que eres su
+        titular. Te responderemos dentro de dos días hábiles y, dentro de 30
+        días, eliminaremos o anonimizaremos tus
+        datos personales, salvo los de la <a href="#seccion-9-3">sección 9.3</a
+        >, y te lo confirmaremos por correo.
+      </p>
+
+      <h3 id="seccion-9-3">9.3. Datos que no eliminamos aunque lo pidas</h3>
+      <p>
+        Aunque pidas el cierre de tu cuenta o la eliminación de tus datos,
+        conservamos los siguientes, en la medida en que la ley lo permite:
+      </p>
+      <ol type="a">
+        <li>
+          Direcciones IP, historial de conexiones, dispositivos, correo e
+          identificadores de Discord de cuentas sancionadas, exiliadas o
+          investigadas por fraude: para prevenir fraudes y evitar que se evadan
+          sanciones.
+        </li>
+        <li>
+          Registros de sanciones, sus pruebas y las notas administrativas: para
+          mantener el historial de moderación y defendernos ante reclamos.
+        </li>
+        <li>
+          Registros de compras: para cumplir las obligaciones tributarias y
+          atender contracargos.
+        </li>
+        <li>
+          Los datos necesarios para formular, ejercer o defender derechos ante
+          tribunales o autoridades.
+        </li>
+      </ol>
+      <p>
+        Estos datos quedan bloqueados: solo se usan para esos fines, únicamente
+        por el equipo que los necesita, y se eliminan cuando termina el plazo o
+        la razón que justifica guardarlos.
+      </p>
+      <p>
+        Además, lo que otros jugadores ya descargaron (por ejemplo, una skin en
+        el caché de su juego), lo que se publicó en Discord y los archivos ya
+        analizados por VirusTotal quedan fuera de nuestro control.
+      </p>
+
+      <h2 id="seccion-10">10. Tus derechos</h2>
+
+      <h3 id="seccion-10-1">10.1. Qué derechos tienes</h3>
+      <p>Hoy, conforme a la Ley N° 19.628, puedes pedir:</p>
+      <ol type="a">
+        <li>
+          <strong>Información:</strong> saber qué datos tuyos tratamos, de dónde
+          vienen, para qué y a quién se comunican.
+        </li>
+        <li>
+          <strong>Modificación:</strong> que corrijamos datos erróneos,
+          inexactos o incompletos.
+        </li>
+        <li>
+          <strong>Cancelación o eliminación:</strong> que eliminemos tus datos
+          cuando no exista una razón legal para conservarlos (con las
+          excepciones de la <a href="#seccion-9-3">sección 9.3</a>).
+        </li>
+        <li>
+          <strong>Bloqueo:</strong> que suspendamos temporalmente el uso de tus
+          datos.
+        </li>
+      </ol>
+      <p>También puedes oponerte a que usemos tus datos para publicidad.</p>
+      <p>
+        Desde el 15 de octubre de 2027, con las modificaciones de la Ley N°
+        21.719, tendrás además los derechos de oposición y de portabilidad, y el
+        derecho a no ser objeto de decisiones basadas solo en un tratamiento
+        automatizado, en los términos que establezca la ley.
+      </p>
+
+      <h3 id="seccion-10-2">10.2. Cómo ejercerlos</h3>
+      <p>
+        Escribe a <a href={`mailto:${mail}`}>{mail}</a> desde el correo
+        registrado en tu cuenta, indicando tu nombre de cuenta y qué derecho
+        quieres ejercer. Podemos pedirte que acredites que eres el titular de la
+        cuenta. Ejercer tus derechos es gratis.
+      </p>
+      <p>
+        No podemos entregarte datos de otras personas (por ejemplo, el contenido
+        de un reporte que otro jugador hizo sobre ti) ni información que
+        comprometa una investigación en curso.
+      </p>
+
+      <h3 id="seccion-10-3">10.3. Plazos y reclamos</h3>
+      <p>
+        Si no respondemos tu solicitud dentro de dos días hábiles, o la
+        rechazamos, puedes recurrir al juez de letras en lo civil de nuestro
+        domicilio, conforme al artículo 16 de la Ley N° 19.628. Desde el 15 de
+        octubre de 2027, responderemos dentro de 30 días corridos, prorrogables
+        por una vez por igual plazo, y podrás reclamar ante la Agencia de
+        Protección de Datos Personales.
+      </p>
+
+      <h2 id="seccion-11">11. Seguridad</h2>
+      <p>
+        Protegemos tus datos con medidas técnicas y organizativas, entre ellas:
+        contraseñas cifradas con un algoritmo de un solo sentido, verificación
+        en dos pasos, conexiones cifradas (HTTPS), almacenamiento privado para
+        las pruebas, notas y adjuntos (que solo se abren con enlaces
+        temporales), avisos por correo ante intentos de acceso fallidos, límites
+        de peticiones y el registro de las consultas del equipo. Ningún sistema
+        es completamente seguro; si ocurre una vulneración que afecte tus datos,
+        te avisaremos y lo comunicaremos a las autoridades cuando la ley lo
+        exija.
+      </p>
+
+      <h2 id="seccion-12">12. Edad mínima</h2>
+      <p>
+        El Servicio es solo para mayores de 18 años. No tratamos a sabiendas
+        datos de menores de edad. Si detectamos que una cuenta pertenece a un
+        menor, la cerraremos y trataremos sus datos según la
+        <a href="#seccion-9">sección 9</a>.
+      </p>
+
+      <h2 id="seccion-13">13. Cambios a esta Política</h2>
+      <p>
+        Podemos modificar esta Política. Publicaremos la versión nueva con su
+        fecha y, si el cambio es relevante, te avisaremos con al menos 10 días
+        de anticipación por correo electrónico, en el
+        <a href={UCP} {...ext}>panel de usuario</a>, en el
+        <a href={DISCORD} {...ext}>servidor de Discord</a> o en el
+        <a href={FORUM} {...ext}>foro</a>. Si el cambio amplía el uso de tus
+        datos para fines distintos de los descritos aquí, te pediremos de nuevo
+        tu consentimiento.
+      </p>
+
+      <h2 id="seccion-14">14. Contacto</h2>
+      <address class="not-italic">
+        <strong>San Andreas Roleplay SpA</strong><br />
+        RUT 78.575.976-1<br />
+        Etchevers 210, oficina 303<br />
+        Viña del Mar, Región de Valparaíso, Chile<br />
+        Correo electrónico: <a href={`mailto:${mail}`}>{mail}</a>
+      </address>
+
+      <hr />
+      <p>
+        Última actualización:
+        <time datetime={updated}>{updatedLabel}</time>.
       </p>
     </article>
   </div>

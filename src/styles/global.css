@@ -453,6 +453,9 @@ section:target .feature-card {
 .docs-prose ol {
   list-style: decimal;
 }
+.docs-prose ol[type="a"] {
+  list-style-type: lower-alpha;
+}
 .docs-prose li {
   margin: 0.3rem 0;
 }

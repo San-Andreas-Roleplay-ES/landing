@@ -1,0 +1,850 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+// Términos y condiciones de servicio de San Andreas Roleplay SpA. Mismo
+// formato que /privacidad. Las referencias a "sección X" enlazan a su ancla.
+const title = "Términos y condiciones | San Andreas Roleplay";
+const description =
+  "Condiciones de uso del servidor, la web, el panel de usuario, el foro, Discord, el launcher y la tienda de San Andreas Roleplay: cuentas, compras, skins y sanciones.";
+// Fecha de publicación o de la última edición: actualízala cada vez que se
+// toque esta página (ver CLAUDE.md). El texto visible sale de aquí.
+const updated = "2026-12-13";
+const updatedLabel = new Date(`${updated}T12:00:00Z`).toLocaleDateString(
+  "es",
+  { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" },
+);
+const mail = "contacto@gta-rol.com";
+// Servicios que cita el texto: se enlaza su primera mención en cada apartado.
+// Los externos se abren en otra pestaña, como en /privacidad.
+const UCP = "https://ucp.sarp.es";
+const SHOP = "https://ucp.sarp.es/app/ucp/shop";
+const FORUM = "https://forum.sarp.es";
+const DISCORD = "https://discord.gg/sa-rp";
+const TICKETS = "/docs/sistema-de-tickets";
+const ext = { target: "_blank", rel: "noopener" };
+---
+
+<Layout
+  title={title}
+  description={description}
+  type="article"
+  modifiedTime={updated}
+>
+  <div class="mx-auto w-full max-w-4xl px-4 md:px-8 pt-24 md:pt-28 pb-16">
+    <nav aria-label="Migas de pan" class="text-xs text-gray-400">
+      <a href="/" class="hover:text-primary">Inicio</a>
+      <span aria-hidden="true"> / </span>
+      <span class="text-gray-200">Términos y condiciones</span>
+    </nav>
+
+    <article
+      class="docs-prose mt-6 rounded-2xl border border-[#2a2a2a] bg-[#0d0d0d] p-6 md:p-10 [&_h1]:uppercase [&_h2]:uppercase"
+    >
+      <h1>Términos y condiciones de servicio</h1>
+
+      <p>
+        Estos Términos y Condiciones de Servicio (los "Términos") regulan la
+        relación entre tú y <strong>San Andreas Roleplay SpA</strong>, sociedad por acciones
+        constituida conforme a las leyes de la República de Chile, rol único
+        tributario N° 78.575.976-1, con domicilio en Etchevers 210, oficina 303,
+        comuna y ciudad de Viña del Mar, Región de Valparaíso, Chile (en
+        adelante, "SARP", "San Andreas Roleplay" o "nosotros"),
+        respecto del uso de nuestro servidor de juego, sitios web,
+        <a href={UCP} {...ext}>panel de usuario</a>,
+        <a href={FORUM} {...ext}>foro</a>,
+        <a href={DISCORD} {...ext}>servidor de Discord</a>, launcher,
+        aplicaciones, <a href={SHOP} {...ext}>tienda</a> y demás servicios
+        relacionados (en conjunto, el "Servicio").
+      </p>
+
+      <p><strong>Sitios oficiales.</strong> Los sitios oficiales del Servicio son:</p>
+      <ol type="a">
+        <li>
+          <a href="/">gta-rol.com</a>: sitio web principal de San Andreas
+          Roleplay.
+        </li>
+        <li>
+          <a href="https://ucp.sarp.es" target="_blank" rel="noopener"
+            >ucp.sarp.es</a
+          >: panel de control de usuario (el "panel de usuario"), donde se
+          administran la cuenta y los personajes y donde funciona la Tienda.
+        </li>
+        <li>
+          <a href="https://forum.sarp.es" target="_blank" rel="noopener"
+            >forum.sarp.es</a
+          >: foro de la comunidad.
+        </li>
+        <li>
+          <a href="https://sarp.es" target="_blank" rel="noopener">sarp.es</a>
+          y sus demás subdominios.
+        </li>
+      </ol>
+      <p>
+        Cualquier otro sitio que use el nombre o la marca de San Andreas
+        Roleplay sin estar en esta lista no es oficial, y SARP no responde por
+        él.
+      </p>
+
+      <p>
+        El uso del Servicio también se rige por la
+        <a href="/privacidad">Política de Privacidad</a>, la
+        <a href="/reglas">Normativa del servidor</a> y las demás políticas que
+        publiquemos (en conjunto, las "Políticas"), que forman parte de estos
+        Términos.
+      </p>
+
+      <p class="text-white">
+        AL REGISTRARTE, INSTALAR, ACCEDER O USAR EL SERVICIO, DECLARAS SER MAYOR
+        DE 18 AÑOS Y ACEPTAS ESTOS TÉRMINOS. SI ERES MENOR DE EDAD O NO ACEPTAS
+        ESTOS TÉRMINOS, NO DEBES REGISTRARTE, INSTALAR, ACCEDER NI USAR EL
+        SERVICIO.
+      </p>
+
+      <p>
+        <strong>Modificaciones.</strong> SARP puede modificar estos Términos y
+        las Políticas para reflejar cambios en el Servicio, en la ley o en su
+        forma de operar. Publicaremos la versión modificada con su fecha y, si
+        el cambio es relevante, te avisaremos con al menos 10 días de
+        anticipación por correo electrónico, en el
+        <a href={UCP} {...ext}>panel de usuario</a>, en el
+        <a href={DISCORD} {...ext}>servidor de Discord</a> o en el
+        <a href={FORUM} {...ext}>foro</a>. Si sigues usando el Servicio después
+        de su entrada en vigencia, se entenderá que aceptas los cambios; si no
+        estás de acuerdo, puedes dejar de usarlo y solicitar el cierre de tu
+        cuenta. Los cambios no afectan las compras ya completadas.
+      </p>
+
+      <h2 id="seccion-0">
+        0. Plataforma, propiedad de terceros y no afiliación
+      </h2>
+
+      <h3 id="seccion-0-1">0.1. Plataforma</h3>
+      <p>
+        San Andreas Roleplay es una comunidad de juego de rol (roleplay) que
+        funciona sobre SA-MP (San Andreas Multiplayer) u open.mp, modificaciones
+        multijugador desarrolladas por terceros para el videojuego Grand Theft
+        Auto: San Andreas, de Rockstar Games, Inc. y su matriz Take-Two
+        Interactive Software, Inc. (en conjunto, "Rockstar"). SARP no opera SA-MP, open.mp ni el juego base.
+      </p>
+
+      <h3 id="seccion-0-2">0.2. No afiliación</h3>
+      <p>
+        <span class="text-white"
+          >SAN ANDREAS ROLEPLAY NO ESTÁ APROBADO, PATROCINADO NI RESPALDADO POR
+          ROCKSTAR GAMES, TAKE-TWO INTERACTIVE NI LOS DESARROLLADORES DE SA-MP U OPEN.MP,
+          NI ESTÁ AFILIADO A ELLOS.</span
+        > SARP no declara que ningún aspecto del Servicio
+        sea "oficial" de Rockstar. Las marcas, nombres y logotipos de terceros
+        pertenecen a sus respectivos titulares.
+      </p>
+
+      <h3 id="seccion-0-3">0.3. Juego base</h3>
+      <p>
+        Para usar el Servicio necesitas una copia de Grand Theft Auto: San
+        Andreas para PC. Eres responsable de obtenerla y usarla de forma
+        legítima y de cumplir los términos de Rockstar y de cualquier otro
+        software de terceros que uses.
+      </p>
+
+      <h2 id="seccion-1">1. Uso del Servicio</h2>
+
+      <h3 id="seccion-1-1">1.1. Edad y capacidad</h3>
+      <p>
+        El Servicio es exclusivamente para personas mayores de 18 años. Al
+        registrarte declaras que tienes 18 años o más y plena capacidad legal
+        para aceptar estos Términos y realizar compras. No se permite el
+        registro ni el uso del Servicio por menores de edad, ni siquiera con
+        autorización de sus padres o representantes legales.
+      </p>
+      <p>
+        SARP puede pedirte en cualquier momento que acredites tu edad, y
+        suspender o cerrar la cuenta si no lo haces o si hay antecedentes de que
+        eres menor de edad. Si se cierra la cuenta de un menor, las solicitudes
+        de devolución se atenderán solo en los casos en que la ley lo exija.
+      </p>
+      <p>
+        Eres responsable de que ningún menor de edad use tu cuenta, tus
+        credenciales ni tus medios de pago.
+      </p>
+
+      <h3 id="seccion-1-2">1.2. Tu derecho a usar el Servicio</h3>
+      <p>
+        Sujeto al cumplimiento de estos Términos y de las Políticas, SARP te
+        otorga un derecho limitado, personal, no exclusivo, intransferible, no
+        sublicenciable y revocable para acceder y usar el Servicio con fines de
+        entretenimiento personal y <span class="text-white">NO COMERCIAL</span>.
+      </p>
+
+      <h3 id="seccion-1-3">1.3. Tu cuenta</h3>
+      <ol type="a">
+        <li>
+          El nombre de tu cuenta y los de tus personajes son ficticios y deben
+          cumplir la <a href="/reglas">Normativa del servidor</a>: no pueden suplantar a otra persona
+          ni al equipo de SARP, ni ser ofensivos. Los datos de contacto que nos
+          entregas, como tu correo electrónico, deben ser verdaderos y tuyos, y
+          debes mantenerlos actualizados: los usamos para enviarte avisos,
+          recuperar tu cuenta y confirmar tus compras.
+        </li>
+        <li>
+          Eres responsable de la confidencialidad de tu contraseña, de tu
+          segundo factor de autenticación y de tus tokens de API, y de toda la
+          actividad realizada desde tu cuenta. Te recomendamos activar la
+          verificación en dos pasos.
+        </li>
+        <li>
+          No puedes vender, comprar, arrendar, prestar, compartir, regalar ni
+          transferir tu cuenta, tus personajes ni el acceso a ellos.
+        </li>
+        <li>
+          Solo puedes tener las cuentas que permita la Normativa del servidor.
+          No puedes usar el Servicio si fuiste expulsado de forma permanente, ni
+          crear cuentas para evadir una sanción. Las cuentas vinculadas a una
+          cuenta sancionada (por ejemplo, por compartir dispositivo, conexión o
+          identidad) pueden ser sancionadas en conjunto.
+        </li>
+        <li>
+          Si vinculas tu cuenta de Discord u otro servicio de terceros, ese
+          servicio se rige por sus propios términos. Podemos usar la vinculación
+          para iniciar sesión, asignar roles y prevenir fraudes, según la
+          <a href="/privacidad">Política de Privacidad</a>.
+        </li>
+      </ol>
+
+      <h3 id="seccion-1-4">1.4. Conductas prohibidas</h3>
+      <p>No puedes, en ninguna circunstancia:</p>
+      <ol type="a">
+        <li>
+          Usar o participar en trampas (cheats), hacks, exploits, bots, macros,
+          software de automatización, emuladores, mods o cualquier software de
+          terceros no autorizado, ni aprovechar errores (bugs) del Servicio en
+          lugar de reportarlos. Los mods del catálogo oficial del launcher se
+          consideran autorizados.
+        </li>
+        <li>
+          Modificar, descompilar, aplicar ingeniería inversa o intentar obtener
+          el código fuente de cualquier parte del Servicio, salvo en lo que la
+          ley permita expresamente.
+        </li>
+        <li>
+          Interrumpir o interferir con el funcionamiento normal del Servicio,
+          incluida la manipulación de la economía, de los rankings o de los
+          sistemas del juego.
+        </li>
+        <li>
+          Sobrecargar, atacar o intentar vulnerar nuestros servidores, sitios o
+          redes, o acceder sin autorización al Servicio o a cuentas de otras
+          personas.
+        </li>
+        <li>
+          Comprar, vender o intercambiar por dinero real u otra contraprestación
+          ajena al Servicio cuentas, personajes, dinero del juego, propiedades,
+          vehículos, objetos u otros Bienes Virtuales fuera de la
+          <a href={SHOP} {...ext}>Tienda oficial</a> (comercio con dinero real o "RMT").
+        </li>
+        <li>
+          Publicar o transmitir contenido abusivo, amenazante, obsceno,
+          difamatorio, discriminatorio, de odio o sexual, o con desnudos,
+          violencia excesiva o temas ofensivos, más allá de lo que permita la
+          <a href="/reglas">Normativa del servidor</a> en el contexto de rol.
+        </li>
+        <li>
+          Acosar, amenazar o dañar a cualquier persona, incluido el equipo de
+          SARP, o hacerte pasar por un miembro del equipo.
+        </li>
+        <li>
+          Pedir a otros usuarios sus contraseñas, códigos o datos personales, o
+          recopilar o publicar información privada de cualquier persona.
+        </li>
+        <li>
+          Publicar material que infrinja derechos de autor, marcas, patentes,
+          secretos comerciales u otros derechos de terceros, o que contenga
+          virus, malware o código malicioso.
+        </li>
+        <li>
+          Enviar spam, publicidad, cadenas o mensajes repetitivos o engañosos, o
+          promocionar otros servidores o comunidades sin autorización.
+        </li>
+        <li>
+          Usar el Servicio para juegos de azar o apuestas con dinero real o con
+          Bienes Virtuales adquiridos con dinero real, u organizar rifas,
+          sorteos o mecánicas similares en las que se pague por participar.
+        </li>
+        <li>
+          Extraer de forma masiva o automatizada datos o contenido del Servicio
+          (scraping), incluso para entrenar herramientas de inteligencia
+          artificial, salvo por los medios que habilitemos expresamente (como la
+          API) y dentro de sus límites.
+        </li>
+        <li>Usar el Servicio para cualquier actividad ilícita.</li>
+      </ol>
+
+      <h3 id="seccion-1-5">1.5. Normativa del servidor y sanciones</h3>
+      <p>
+        En el juego, el <a href={FORUM} {...ext}>foro</a>,
+        <a href={DISCORD} {...ext}>Discord</a> y los demás espacios del Servicio
+        rige la <a href="/reglas">Normativa del servidor</a>, que forma parte de estos Términos. El equipo de
+        administración la aplica y puede imponer, según la gravedad,
+        advertencias, cárcel administrativa, restricciones, expulsiones
+        temporales o permanentes, la pérdida de lo obtenido de forma indebida y
+        la sanción de las cuentas vinculadas. Puedes solicitar la revisión de una sanción en el foro o
+        escribiendo a <a href={`mailto:${mail}`}>{mail}</a>.
+      </p>
+
+      <h3 id="seccion-1-6">1.6. Suspensión y término de cuentas</h3>
+      <p class="text-white">
+        SIN PERJUICIO DE OTRAS MEDIDAS, SARP PUEDE LIMITAR, SUSPENDER, TERMINAR
+        O ELIMINAR CUENTAS O EL ACCESO AL SERVICIO, CON O SIN AVISO PREVIO, (i)
+        SI INFRINGES ESTOS TÉRMINOS O LAS POLÍTICAS, O EXISTEN ANTECEDENTES
+        RAZONABLES DE QUE LOS INFRINGES; O (ii) ANTE CUALQUIER ACTIVIDAD
+        ILÍCITA, FRAUDULENTA O DE USO INDEBIDO DEL SERVICIO, REAL O SOSPECHADA.
+      </p>
+      <p>
+        Si tu cuenta es suspendida o terminada por un incumplimiento tuyo,
+        puedes perder tu nombre de usuario, personajes, beneficios, privilegios
+        y Bienes Virtuales (obtenidos jugando o comprados), sin derecho a
+        compensación ni reembolso.
+      </p>
+      <p>
+        <strong>Inactividad.</strong> Las propiedades, negocios, skins
+        personalizadas y otros bienes del juego pueden liberarse o eliminarse
+        por inactividad según la <a href="/reglas">Normativa del servidor</a>.
+        SARP puede además
+        eliminar cuentas sin actividad durante 12 meses, previo aviso al correo
+        registrado.
+      </p>
+      <p>
+        <strong>Cierre voluntario.</strong> Puedes solicitar el cierre de tu
+        cuenta en cualquier momento escribiendo a <a href={`mailto:${mail}`}>{mail}</a> desde el correo registrado
+        en tu cuenta o mediante un <a href={TICKETS}>ticket</a>. Conservaremos los datos que la ley nos
+        obligue a guardar o que sean necesarios para hacer cumplir sanciones
+        vigentes, según la <a href="/privacidad">Política de Privacidad</a>.
+      </p>
+      <p>
+        <strong>Fin del Servicio.</strong> SARP puede dejar de ofrecer el
+        Servicio, o una parte de él, en cualquier momento. Si se trata del
+        cierre definitivo del servidor, lo anunciaremos con al menos 3 meses de
+        anticipación.
+      </p>
+
+      <h2 id="seccion-2">2. Propiedad</h2>
+
+      <h3 id="seccion-2-1">2.1. Contenido original de SARP</h3>
+      <p>
+        SARP es titular, o cuenta con licencia, de todos los derechos sobre el
+        contenido, software, sistemas y código (incluidos el modo de juego, el
+        panel de usuario, el launcher y la API), diseños, mapas, modelos,
+        texturas, interiores, textos, normativas, nombres, marcas ("San Andreas
+        Roleplay", "SARP" y sus logotipos) y demás materiales que crea o encarga
+        de forma independiente y que son adicionales al juego base (el
+        "Contenido Original de SARP"). Entre tú y SARP, el Contenido Original de
+        SARP es propiedad exclusiva de SARP.
+      </p>
+
+      <h3 id="seccion-2-2">2.2. Propiedad de Rockstar y de terceros</h3>
+      <p>
+        SARP <span class="text-white">NO</span> es dueño, y declara expresamente que no reclama propiedad
+        alguna, de la propiedad intelectual de Rockstar y Take-Two. Todos los
+        derechos sobre Grand Theft Auto: San Andreas, el juego base, su software
+        y ejecutables, personajes, historias, mundo, lugares, arte, animaciones,
+        sonidos, música y marcas pertenecen exclusivamente a Rockstar y
+        Take-Two. Lo mismo vale para SA-MP, open.mp y los demás componentes de terceros,
+        que pertenecen a sus titulares. Nada en estos Términos te otorga a ti ni
+        a SARP propiedad sobre ellos.
+      </p>
+
+      <h3 id="seccion-2-3">2.3. Cuenta</h3>
+      <p>
+        <span class="text-white"
+          >RECONOCES Y ACEPTAS QUE NO TIENES PROPIEDAD NI OTRO DERECHO SOBRE LA
+          CUENTA, SALVO EL DERECHO DE USO QUE TE OTORGAN ESTOS TÉRMINOS, Y QUE
+          TODOS LOS DERECHOS SOBRE LA CUENTA PERTENECEN A SARP.</span
+        > Esto no afecta tus
+        derechos sobre tus datos personales ni sobre tu Contenido de Usuario.
+      </p>
+
+      <h3 id="seccion-2-4">2.4. Bienes Virtuales</h3>
+      <p>
+        No tienes propiedad ni título sobre el contenido, objetos, funciones,
+        bienes, servicios o monedas que aparecen en el Servicio o provienen de
+        él (los "Bienes Virtuales"), sean obtenidos jugando o comprados. Lo que
+        adquieres es una licencia limitada de uso dentro del Servicio, según las secciones <a href="#seccion-3">3</a> y
+        <a href="#seccion-5-2">5.2</a>.
+      </p>
+
+      <h2 id="seccion-3">3. Bienes Virtuales y economía del juego</h2>
+
+      <h3 id="seccion-3-1">3.1. Tipos de Bienes Virtuales</h3>
+      <p>En el Servicio existen, entre otros:</p>
+      <ol type="a">
+        <li>
+          <strong>Monedas:</strong> moneda premium que se adquiere con dinero real
+          en la <a href={SHOP} {...ext}>Tienda oficial</a> y se usa para obtener
+          productos del Servicio.
+        </li>
+        <li>
+          <strong
+            ><a href="/docs/tienda-premium">Membresías premium</a>:</strong
+          > beneficios por un periodo
+          determinado, descritos en la Tienda.
+        </li>
+        <li>
+          <strong>Dinero del juego ($):</strong> moneda ficticia del mundo de
+          rol.
+        </li>
+        <li>
+          <strong
+            ><a href="/docs/sistema-de-burger-points">BurgerPoints</a>:</strong
+          > puntos que se obtienen jugando y
+          participando en el Servicio.
+        </li>
+        <li>
+          <strong
+            ><a href="/docs/sistema-de-cluckin-coins">Cluckin Coin</a>:</strong
+          > activo ficticio del juego que se compra
+          y vende con dinero del juego. Aunque su precio de referencia siga la
+          cotización de un activo real, Cluckin Coin <span class="text-white">NO</span> es un criptoactivo ni una
+          inversión, no se puede comprar con dinero real ni retirar fuera del
+          juego, y su valor puede subir o bajar sin responsabilidad alguna para
+          SARP.
+        </li>
+        <li>
+          <strong>Otros productos:</strong> cambios de nombre o de patente,
+          espacios adicionales, mascotas, skins y demás productos que ofrezca la
+          Tienda.
+        </li>
+      </ol>
+
+      <h3 id="seccion-3-2">3.2. Ventajas dentro del juego</h3>
+      <p>
+        Algunos Bienes Virtuales otorgan ventajas dentro del juego (por ejemplo,
+        dinero del juego, mejoras o membresías). La descripción de cada producto
+        en la <a href={SHOP} {...ext}>Tienda</a> indica lo que entrega. Su efecto depende del funcionamiento
+        del juego, que puede cambiar con las actualizaciones (<a
+          href="#seccion-6">sección 6</a
+        >).
+      </p>
+
+      <h3 id="seccion-3-3">3.3. Sin valor fuera del Servicio</h3>
+      <p>
+        <span class="text-white"
+          >LOS BIENES VIRTUALES NO TIENEN VALOR MONETARIO FUERA DEL SERVICIO, NO
+          SON DINERO NI MEDIO DE PAGO Y NO PUEDEN CANJEARSE, RETIRARSE NI
+          REEMBOLSARSE POR DINERO REAL,</span
+        > salvo cuando la ley lo exija. SARP no
+        compra Bienes Virtuales a los usuarios ni ofrece ningún mecanismo de
+        retiro ("cash out").
+      </p>
+
+      <h3 id="seccion-3-4">3.4. Transferencias</h3>
+      <p>
+        Está prohibido vender, comprar o transferir Bienes Virtuales a otra
+        persona, salvo por los mecanismos que el propio Servicio habilita (por
+        ejemplo, regalar una compra a otra cuenta desde la
+        <a href={SHOP} {...ext}>Tienda</a>, los regalos del chat de
+        <a href="/docs/bleeter">Bleeter</a> o las transacciones dentro del juego). Toda
+        transferencia que infrinja esta regla puede revertirse y sancionarse.
+      </p>
+
+      <h3 id="seccion-3-5">3.5. Juegos de azar</h3>
+      <p>
+        SARP no vende por dinero real cajas de botín ("loot boxes"), sobres
+        sorpresa ni compras de resultado aleatorio. Las mecánicas de azar que
+        existan dentro del juego usan solo dinero del juego y no permiten
+        retirar premios fuera del Servicio.
+      </p>
+
+      <h3 id="seccion-3-6">3.6. Propiedades y vehículos del juego</h3>
+      <p>
+        Las casas, negocios, vehículos y demás bienes del mundo de rol son
+        Bienes Virtuales: lo que tienes es un derecho de uso dentro del
+        Servicio, sujeto a la <a href="/reglas">Normativa del servidor</a>,
+        incluidas sus reglas de
+        inactividad. No adquieres derecho alguno sobre los edificios,
+        estructuras ni mapas del juego base.
+      </p>
+
+      <h3 id="seccion-3-7">3.7. Gestión de los Bienes Virtuales</h3>
+      <p>
+        SARP puede gestionar, regular, modificar o eliminar Bienes Virtuales
+        para mantener el equilibrio y la integridad del juego, corregir errores,
+        revertir lo obtenido mediante errores, fraude o incumplimientos, o hacer
+        cumplir estos Términos. En la medida permitida por la ley, esto no da
+        derecho a compensación.
+      </p>
+
+      <h3 id="seccion-3-8">3.8. Códigos de recompensa</h3>
+      <p>
+        Los códigos de recompensa son personales, pueden tener vigencia y límite
+        de usos, se canjean una sola vez por cuenta y no tienen valor en dinero.
+        Podemos anular un código o revertir lo obtenido si fue conseguido o
+        usado de forma fraudulenta.
+      </p>
+
+      <h2 id="seccion-4">4. Contenido de usuario</h2>
+      <p>
+        "Contenido de Usuario" es toda comunicación, imagen, video, sonido,
+        modelo 3D o skin, texto, dato o información que subas o transmitas a
+        través del Servicio, incluidos los chats y mensajes del juego y de la
+        web, las publicaciones del <a href={FORUM} {...ext}>foro</a> y de
+        <a href="/docs/bleeter">Bleeter</a>, los tickets y los nombres
+        de cuentas y personajes. Al enviar Contenido de Usuario declaras que
+        tienes los derechos necesarios, que es lícito, que no infringe derechos
+        de terceros y que no contiene virus ni código malicioso.
+      </p>
+      <p>
+        SARP no revisa previamente todo el Contenido de Usuario ni está obligado
+        a monitorearlo, pero puede, a su criterio, revisar, moderar, editar,
+        ocultar, rechazar o eliminar cualquier Contenido de Usuario en cualquier
+        momento. Las skins y modelos se analizan antes de publicarse y pueden
+        ser rechazados; subir archivos con código oculto o malicioso es una
+        falta grave que puede llevar a la expulsión permanente y a acciones
+        legales.
+      </p>
+      <p>
+        <strong>Registro y monitoreo.</strong> Para operar el Servicio, prevenir
+        fraudes y hacer cumplir estos Términos, SARP registra y puede revisar
+        tus interacciones en el Servicio, incluidos los chats y mensajes del
+        juego y de la web, las acciones de tus personajes, tus conexiones
+        (dirección IP, dispositivo y fechas) y tus transacciones. También usa
+        herramientas automatizadas, incluidas herramientas de inteligencia
+        artificial, para detectar trampas, multicuentas y otros incumplimientos.
+        Al aceptar estos Términos, consientes en ese registro y monitoreo. El
+        detalle de qué datos tratamos, para qué y por cuánto tiempo está en la
+        <a href="/privacidad">Política de Privacidad</a>.
+      </p>
+
+      <h3 id="seccion-4-1">4.1. Licencia que otorgas a SARP</h3>
+      <p>
+        Conservas la titularidad de tu Contenido de Usuario. Al enviarlo,
+        otorgas a SARP una licencia mundial, gratuita, no exclusiva,
+        transferible, sublicenciable, perpetua e irrevocable para usar,
+        reproducir, adaptar, modificar, crear obras derivadas, publicar,
+        distribuir y exhibir tu Contenido de Usuario en relación con el Servicio
+        y con la promoción de SARP, respetando los derechos morales que la ley te
+        reconoce. Esta licencia aplica solo en la medida de los derechos que
+        tengas sobre ese contenido.
+      </p>
+
+      <h3 id="seccion-4-2">4.2. Skins y modelos personalizados</h3>
+      <ol type="a">
+        <li>
+          <strong>Titularidad.</strong> Las skins y modelos que subes (archivos
+          .dff y .txd) son Contenido de Usuario: SARP no reclama su propiedad. Al
+          subirlos declaras que los creaste tú o que su autor te autorizó a
+          usarlos y distribuirlos en el Servicio. La responsabilidad por el
+          contenido de una skin es de quien la sube.
+        </li>
+        <li>
+          <strong>Contenido de terceros.</strong> No puedes subir skins que
+          copien o modifiquen el trabajo de otra persona sin su autorización, ni
+          que reproduzcan marcas, logotipos, personajes protegidos o la imagen de
+          personas reales sin permiso. Las partes del juego base que una skin
+          pueda usar siguen siendo de Rockstar (<a href="#seccion-2-2"
+            >sección 2.2</a
+          >).
+        </li>
+        <li>
+          <strong>Distribución.</strong> Para que los demás jugadores vean tu
+          skin, el servidor de juego y el launcher la envían a todos los
+          jugadores, y queda en el caché del juego de sus equipos y en
+          servidores de distribución públicos. Al subirla autorizas esa
+          distribución, además de la licencia de la
+          <a href="#seccion-4-1">sección 4.1</a>. Ni tú ni SARP pueden borrar
+          las copias que ya quedaron en el caché de quienes la descargaron.
+        </li>
+        <li>
+          <strong>Uso por otros.</strong> La skin queda asociada al personaje
+          para el que la subiste y solo ese personaje puede usarla. Los demás
+          jugadores no adquieren ningún derecho sobre ella, y está prohibido
+          extraer skins ajenas del caché del juego para volver a subirlas,
+          venderlas o publicarlas sin autorización de su autor.
+        </li>
+        <li>
+          <strong>Lo que pagas.</strong> Lo que se paga en la
+          <a href={SHOP} {...ext}>Tienda</a> por una
+          skin es el servicio de revisarla, alojarla y cargarla en tu personaje,
+          no la propiedad intelectual de su contenido.
+        </li>
+        <li>
+          <strong>Eliminación.</strong> Las skins pueden eliminarse por
+          inactividad, por un cambio de nombre del personaje o por decisión de la
+          administración, según la
+          <a href="/reglas">Normativa del servidor</a>. Una vez eliminada, la
+          skin deja de distribuirse. SARP puede conservar una copia del archivo
+          para atender reclamos o hacer cumplir estos Términos.
+        </li>
+        <li>
+          <strong>Reclamos de autores.</strong> Si crees que una skin publicada
+          usa tu trabajo sin permiso, escribe a
+          <a href={`mailto:${mail}`}>{mail}</a> indicando la skin (el personaje
+          que la usa o una captura), el material original y cómo acreditas tu
+          autoría. SARP puede retirar la skin mientras revisa el reclamo. Una
+          skin retirada por infringir derechos de terceros no da derecho a
+          reembolso, y quien suba contenido ajeno sin autorización de forma
+          reiterada puede ser sancionado.
+        </li>
+      </ol>
+
+      <h2 id="seccion-5">5. Compras, precios y pagos</h2>
+
+      <h3 id="seccion-5-1">5.1. Tienda oficial</h3>
+      <p>
+        La única tienda oficial de SARP es la del panel de usuario, en
+        <a href={SHOP} {...ext}
+          >ucp.sarp.es</a
+        > (la "Tienda"). Los pagos con dinero real se procesan a través de proveedores
+        de pago externos, cuyas condiciones y políticas de
+        privacidad también se aplican a tu pago. SARP no recibe ni almacena los
+        datos completos de tus tarjetas. No reconocemos compras hechas por otros
+        canales, revendedores o terceros.
+        {/* Proveedor de pago aún sin publicar: dLocal Go (Uruguay). Iba tras "proveedores de pago externos": ", actualmente dLocal Go". */}
+      </p>
+
+      <h3 id="seccion-5-2">5.2. Qué compras</h3>
+      <p>
+        Al comprar obtienes una licencia limitada, personal, intransferible
+        (salvo los regalos que habilita la <a href={SHOP} {...ext}>Tienda</a>),
+        no sublicenciable y
+        revocable para usar el Bien Virtual dentro del Servicio, según estos
+        Términos.
+      </p>
+
+      <h3 id="seccion-5-3">5.3. Precios, impuestos y comprobantes</h3>
+      <p>
+        Los precios se expresan en dólares estadounidenses e incluyen los
+        impuestos que correspondan, salvo que se indique otra cosa. Si pagas en
+        otra moneda o con criptomonedas, el proveedor de pago aplica su tipo de
+        cambio y sus comisiones. SARP emitirá el documento tributario que
+        corresponda según la ley chilena. Podemos cambiar los precios y
+        productos de la <a href={SHOP} {...ext}>Tienda</a> en cualquier momento; los cambios no afectan las
+        compras ya completadas.
+      </p>
+
+      <h3 id="seccion-5-4">5.4. Confirmación y entrega</h3>
+      <p>
+        Una vez confirmado el pago, la compra queda registrada en tu historial
+        de compras del <a href={UCP} {...ext}>panel de usuario</a> y se confirma
+        por correo electrónico. La
+        mayoría de los productos se entregan de inmediato y de forma automática;
+        algunos requieren que tu personaje o tu cuenta estén desconectados del
+        juego. Si un producto pagado no se entrega, contáctanos dentro de 30
+        días mediante un <a href={TICKETS}>ticket</a> o a
+        <a href={`mailto:${mail}`}>{mail}</a>, y lo
+        entregaremos o reembolsaremos.
+      </p>
+
+      <h3 id="seccion-5-5">5.5. Derecho de retracto</h3>
+      <p class="text-white">
+        DE CONFORMIDAD CON EL ARTÍCULO 3 BIS, LETRA B), DE LA LEY N° 19.496
+        SOBRE PROTECCIÓN DE LOS DERECHOS DE LOS CONSUMIDORES, SARP DISPONE
+        EXPRESAMENTE QUE NO PROCEDE EL DERECHO DE RETRACTO RESPECTO DE LAS
+        COMPRAS REALIZADAS EN LA TIENDA, YA QUE CORRESPONDEN A CONTENIDO DIGITAL
+        Y SERVICIOS QUE SE ENTREGAN O COMIENZAN A PRESTARSE DE FORMA INMEDIATA
+        TRAS EL PAGO.
+      </p>
+
+      <h3 id="seccion-5-6">5.6. Compras finales y reembolsos</h3>
+      <p>
+        <span class="text-white"
+          >TODAS LAS COMPRAS SON FINALES Y NO REEMBOLSABLES,</span
+        > salvo (i) cobros
+        duplicados o errores de cobro atribuibles a SARP, (ii) productos pagados
+        que no se entregaron y (iii) los demás casos en que la ley lo exija. No
+        se reembolsan los Bienes Virtuales no usados al cerrar o perder una
+        cuenta, ni las compras de cuentas sancionadas por incumplir estos
+        Términos.
+      </p>
+
+      <h3 id="seccion-5-7">5.7. Contracargos y disputas</h3>
+      <p>
+        Si tienes un problema con un pago, contáctanos antes de iniciar un
+        contracargo o una disputa con tu banco o proveedor de pago. Mientras la
+        disputa esté abierta podemos suspender la cuenta y retener los Bienes
+        Virtuales asociados; si el pago se revierte, podemos retirar los Bienes
+        Virtuales entregados (o su equivalente, si ya se usaron). Los pagos
+        fraudulentos o hechos con medios de pago de terceros sin su autorización
+        llevan a la expulsión permanente.
+      </p>
+
+      <h3 id="seccion-5-8">5.8. Membresías y renovación automática</h3>
+      <p>
+        Las membresías premium duran el periodo indicado en la
+        <a href={SHOP} {...ext}>Tienda</a>. Si activas
+        la renovación automática, la membresía se renueva antes de vencer
+        descontando de tu saldo el precio vigente en Monedas; puedes
+        desactivarla en cualquier momento desde el
+        <a href={UCP} {...ext}>panel de usuario</a>. Algunas
+        membresías tienen requisitos adicionales, indicados en la Tienda.
+      </p>
+
+      <h3 id="seccion-5-9">5.9. Regalos</h3>
+      <p>
+        Si compras un producto para otra cuenta, el producto se entrega a esa
+        cuenta y la compra queda sujeta a estas mismas condiciones.
+      </p>
+
+      <h2 id="seccion-6">6. Actualizaciones, launcher, mods y API</h2>
+      <p>
+        El Servicio evoluciona. SARP puede actualizar, modificar o retirar
+        funciones, sistemas y contenido del juego, y pedirte que instales
+        actualizaciones del launcher, del cliente de juego u otros componentes
+        para seguir usándolo, con o sin aviso.
+      </p>
+      <p>
+        <strong>Launcher y mods.</strong> El launcher oficial descarga e instala
+        en tu equipo los archivos del cliente de juego, el caché del servidor y,
+        si lo eliges, mods del catálogo oficial. Para ello puede modificar
+        archivos de tu carpeta del juego; al usarlo, lo autorizas. Los mods del
+        catálogo se analizan con VirusTotal y se firman antes de publicarse, así
+        el launcher solo instala los que publica SARP. Instalarlos es opcional,
+        y puedes desactivarlos o desinstalarlos en cualquier momento.
+      </p>
+      <p>
+        <strong>API.</strong> Si generas un token de API, es personal y no
+        puedes compartirlo. Está sujeto a límites de uso, y podemos revocarlo,
+        limitarlo o cambiar la API en cualquier momento. Eres responsable de
+        todo lo que se haga con tu token.
+      </p>
+
+      <h2 id="seccion-7">
+        7. Exclusión de garantías, limitación de responsabilidad e indemnidad
+      </h2>
+      <p class="text-white">
+        EL SERVICIO SE PRESTA "TAL CUAL" Y "SEGÚN DISPONIBILIDAD". EN LA MÁXIMA
+        MEDIDA PERMITIDA POR LA LEY, SARP NO OTORGA MÁS GARANTÍAS QUE LAS
+        INDICADAS EXPRESAMENTE EN ESTOS TÉRMINOS, Y NO GARANTIZA QUE EL SERVICIO
+        FUNCIONE SIN INTERRUPCIONES NI ERRORES, NI QUE SE CONSERVEN LOS DATOS O
+        EL PROGRESO DEL JUEGO ANTE FALLAS TÉCNICAS.
+      </p>
+      <p>
+        <strong>Seguridad de los archivos.</strong> SARP analiza con
+        herramientas antivirus, como VirusTotal, los archivos que distribuye a
+        través del Servicio, incluidos los mods del catálogo del launcher, y no
+        distribuye archivos que esas herramientas detecten como maliciosos. Las
+        skins y modelos que suben los usuarios también se analizan antes de
+        publicarse. Si detectas un archivo sospechoso, avísanos de inmediato
+        mediante un <a href={TICKETS}>ticket</a> o a
+        <a href={`mailto:${mail}`}>{mail}</a>.
+      </p>
+      <p class="text-white">
+        EN LA MÁXIMA MEDIDA PERMITIDA POR LA LEY, SARP NO RESPONDE POR DAÑOS
+        INDIRECTOS, INCIDENTALES O PUNITIVOS, LUCRO CESANTE NI PÉRDIDA DE DATOS O
+        DE BIENES VIRTUALES, Y SU RESPONSABILIDAD TOTAL NO EXCEDERÁ EL MONTO QUE
+        HAYAS PAGADO A SARP EN LOS SEIS (6) MESES ANTERIORES AL HECHO QUE
+        ORIGINA EL RECLAMO.
+      </p>
+      <p>
+        SARP tampoco responde por: (i) servicios de terceros, como Discord, los
+        proveedores de pago o el juego base; (ii) la conducta de otros usuarios
+        ni sus interacciones contigo; ni (iii) los daños derivados de que
+        compartas tu cuenta o no protejas tus credenciales.
+      </p>
+      <p class="text-white">
+        NADA EN ESTOS TÉRMINOS LIMITA LOS DERECHOS IRRENUNCIABLES QUE TE
+        RECONOCE LA LEY N° 19.496 NI EXCLUYE LA RESPONSABILIDAD DE SARP POR DOLO
+        O CULPA GRAVE.
+      </p>
+      <p>
+        <strong>Indemnidad.</strong> Aceptas defender, indemnizar y mantener
+        indemne a SARP, sus accionistas, directores, trabajadores y
+        colaboradores frente a reclamos, daños o pérdidas (incluidos honorarios
+        razonables de abogados) que terceros presenten a causa de tu uso del
+        Servicio o de tu incumplimiento de estos Términos, salvo que el
+        incumplimiento no te sea imputable.
+      </p>
+
+      <h2 id="seccion-8">8. Datos personales</h2>
+      <p>
+        SARP trata tus datos personales conforme a la Ley N° 19.628 sobre
+        Protección de la Vida Privada y, desde el 15 de octubre de 2027, fecha
+        en que entran en vigencia las modificaciones que le introduce la Ley N°
+        21.719 (según la Ley N° 21.855), también conforme a esas modificaciones.
+        El detalle está en la <a href="/privacidad">Política de Privacidad</a>,
+        que describe qué datos tratamos, para qué, con quién los compartimos
+        (por ejemplo, proveedores de pago, de almacenamiento o de correo) y por
+        cuánto tiempo.
+      </p>
+      <p>
+        Puedes ejercer los derechos que te reconoce la ley vigente escribiendo a
+        <a href={`mailto:${mail}`}>{mail}</a>: hoy, los derechos de información,
+        modificación, cancelación y bloqueo de tus datos que establece la Ley N°
+        19.628; desde el 15 de octubre de 2027, además, los de oposición y
+        portabilidad y el de no ser objeto de decisiones basadas solo en un
+        tratamiento automatizado, que incorpora la Ley N° 21.719. El detalle está
+        en la <a href="/privacidad#seccion-10">sección 10 de la Política de Privacidad</a>.
+      </p>
+
+      <h2 id="seccion-9">
+        9. Ley aplicable, controversias y disposiciones generales
+      </h2>
+
+      <h3 id="seccion-9-1">9.1. Ley aplicable</h3>
+      <p>Estos Términos se rigen por las leyes de la República de Chile.</p>
+
+      <h3 id="seccion-9-2">9.2. Solución de controversias</h3>
+      <p>
+        Antes de iniciar cualquier acción, contáctanos a
+        <a href={`mailto:${mail}`}>{mail}</a> o mediante un
+        <a href={TICKETS}>ticket</a> para intentar
+        resolver el problema directamente; responderemos dentro de 10 días
+        hábiles. Si no se resuelve, la controversia se someterá a los tribunales
+        ordinarios de justicia de la ciudad de Viña del Mar, sin perjuicio de tu
+        derecho como consumidor a recurrir al Juzgado de Policía Local
+        competente o al Servicio Nacional del Consumidor (SERNAC), conforme a la
+        Ley N° 19.496. Esta sección se aplica también después de que dejes de
+        usar el Servicio.
+      </p>
+
+      <h3 id="seccion-9-3">9.3. Otras disposiciones</h3>
+      <ol type="a">
+        <li>
+          <strong>Divisibilidad:</strong> si alguna disposición es declarada nula
+          o inaplicable, las demás siguen vigentes.
+        </li>
+        <li>
+          <strong>Cesión:</strong> SARP puede ceder estos Términos (por ejemplo,
+          en una reorganización o venta del Servicio), informándote; tú no
+          puedes ceder tus derechos ni obligaciones.
+        </li>
+        <li>
+          <strong>No renuncia:</strong> que SARP no ejerza un derecho en un
+          momento determinado no implica que renuncie a él.
+        </li>
+        <li>
+          <strong>Acuerdo completo:</strong> estos Términos, junto con las
+          Políticas, constituyen el acuerdo completo entre tú y SARP sobre el
+          Servicio. SARP puede publicar condiciones específicas para servicios
+          concretos (por ejemplo, eventos o concursos), que prevalecen en lo que
+          regulen.
+        </li>
+        <li>
+          <strong>Fuerza mayor:</strong> SARP no responde por retrasos o
+          incumplimientos debidos a caso fortuito o fuerza mayor, o a causas
+          fuera de su control razonable, como fallas de proveedores, cortes de
+          servicio o ataques informáticos.
+        </li>
+        <li>
+          <strong>Notificaciones:</strong> podemos notificarte en el juego, en
+          el <a href={UCP} {...ext}>panel de usuario</a>, en el
+          <a href={FORUM} {...ext}>foro</a>, en
+          <a href={DISCORD} {...ext}>Discord</a> o al correo electrónico
+          registrado en tu cuenta. Las notificaciones a SARP deben hacerse por
+          escrito a:
+        </li>
+      </ol>
+      <address class="not-italic">
+        <strong>San Andreas Roleplay SpA</strong><br />
+        RUT 78.575.976-1<br />
+        Etchevers 210, oficina 303<br />
+        Viña del Mar, Región de Valparaíso, Chile<br />
+        Correo electrónico: <a href={`mailto:${mail}`}>{mail}</a>
+      </address>
+
+      <hr />
+      <p>
+        Última actualización:
+        <time datetime={updated}>{updatedLabel}</time>.
+      </p>
+    </article>
+  </div>
+</Layout>
