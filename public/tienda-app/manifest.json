@@ -6,7 +6,7 @@
     "isDynamicEntry": true
   },
   "src/embed/store/main.ts": {
-    "file": "assets/main-DMZoLUOb.js",
+    "file": "assets/main-B1MqqpZD.js",
     "name": "main",
     "src": "src/embed/store/main.ts",
     "isEntry": true,
@@ -14,7 +14,7 @@
       "node_modules/@paynow-gg/paynow.js/dist/index.js"
     ],
     "css": [
-      "assets/main-DH-nqyxg.css"
+      "assets/main-BiKL0aSN.css"
     ]
   }
 }
