@@ -19,6 +19,13 @@ interface Props {
   /** ISO 8601; only rendered for type="article" (Open Graph article:*). */
   publishedTime?: string;
   modifiedTime?: string;
+  /** Sin AdSense en esta página (la tienda: ningún anuncio automático encima del pago). */
+  noAds?: boolean;
+  /**
+   * Política de referer de la página. La tienda usa "strict-origin": su URL lleva ?pago=<referencia de la compra> al
+   * volver de PayNow, y así ningún enlace ni recurso (otra página de la landing, su Analytics) la recibe completa.
+   */
+  referrer?: "strict-origin";
 }
 
 const {
@@ -30,6 +37,8 @@ const {
   keywords,
   publishedTime,
   modifiedTime,
+  noAds = false,
+  referrer,
 } = Astro.props;
 
 const metaKeywords = keywords
@@ -168,24 +177,45 @@ const jsonLd = {
     <link rel="manifest" href="/site.webmanifest" />
 
     <meta name="generator" content={Astro.generator} />
+    {referrer && <meta name="referrer" content={referrer} />}
 
     <!-- Google tag (gtag.js) -->
-    <script
-      is:inline
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-Y3FW37XPHJ"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
-      gtag("js", new Date());
 
-      gtag("config", "G-Y3FW37XPHJ");
+      // /tienda: PayNow vuelve con ?pago=<referencia de la compra>, la única llave para leer su estado y su cuenta
+      // destino. En esa página Analytics no se carga: la tienda la quita de la URL con history.replaceState y
+      // Analytics (medición mejorada) mandaría la URL anterior como referer de esa "página nueva". En las demás se le
+      // pasa la URL, y la de la página anterior, sin ese parámetro.
+      if (!new URLSearchParams(window.location.search).has("pago")) {
+        var gtagScript = document.createElement("script");
+        gtagScript.async = true;
+        gtagScript.src =
+          "https://www.googletagmanager.com/gtag/js?id=G-Y3FW37XPHJ";
+        document.head.appendChild(gtagScript);
+        gtag("js", new Date());
+
+        var pageLocation = new URL(window.location.href);
+        pageLocation.searchParams.delete("pago");
+        var analyticsConfig = { page_location: pageLocation.href };
+        if (document.referrer) {
+          try {
+            var pageReferrer = new URL(document.referrer);
+            pageReferrer.searchParams.delete("pago");
+            analyticsConfig.page_referrer = pageReferrer.href;
+          } catch (e) {
+            // un referer ilegible: Analytics usa el suyo
+          }
+        }
+        gtag("config", "G-Y3FW37XPHJ", analyticsConfig);
+      }
     </script>
 
     {
-      ADS.enabled && (
+      ADS.enabled && !noAds && (
         <script
           is:inline
           async

@@ -1,0 +1,20 @@
+{
+  "node_modules/@paynow-gg/paynow.js/dist/index.js": {
+    "file": "assets/index-DjKPpTIf.js",
+    "name": "index",
+    "src": "node_modules/@paynow-gg/paynow.js/dist/index.js",
+    "isDynamicEntry": true
+  },
+  "src/embed/store/main.ts": {
+    "file": "assets/main-DMZoLUOb.js",
+    "name": "main",
+    "src": "src/embed/store/main.ts",
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/@paynow-gg/paynow.js/dist/index.js"
+    ],
+    "css": [
+      "assets/main-DH-nqyxg.css"
+    ]
+  }
+}
