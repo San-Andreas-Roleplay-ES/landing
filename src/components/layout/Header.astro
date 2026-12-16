@@ -1,11 +1,39 @@
 ---
 const navLinks = [
-  { label: "Reglas", href: "/reglas", aria: "Reglas de rol de San Andreas Roleplay", internal: true },
-  { label: "Docs", href: "/docs", aria: "Documentación y guías de San Andreas Roleplay", internal: true },
-  { label: "Skins", href: "/skins", aria: "Galería de skins para GTA San Andreas y SA-MP", internal: true },
-  { label: "Tienda", href: "/tienda", aria: "Tienda de monedas de San Andreas Roleplay", internal: true },
-  { label: "Foro", href: "https://forum.sarp.es", aria: "Foro de San Andreas Roleplay" },
-  { label: "PCU", href: "https://ucp.sarp.es", aria: "Panel de control de usuario de San Andreas Roleplay" },
+  {
+    label: "Reglas",
+    href: "/reglas",
+    aria: "Reglas de rol de San Andreas Roleplay",
+    internal: true,
+  },
+  {
+    label: "Docs",
+    href: "/docs",
+    aria: "Documentación y guías de San Andreas Roleplay",
+    internal: true,
+  },
+  {
+    label: "Skins",
+    href: "/skins",
+    aria: "Galería de skins para GTA San Andreas y SA-MP",
+    internal: true,
+  },
+  {
+    label: "Tienda",
+    href: "/tienda",
+    aria: "Tienda de monedas de San Andreas Roleplay",
+    internal: true,
+  },
+  {
+    label: "Foro",
+    href: "https://forum.sarp.es",
+    aria: "Foro de San Andreas Roleplay",
+  },
+  {
+    label: "PCU",
+    href: "https://ucp.sarp.es",
+    aria: "Panel de control de usuario de San Andreas Roleplay",
+  },
 ];
 ---
 
@@ -13,8 +41,9 @@ const navLinks = [
   class="fixed top-0 left-0 w-full z-50 bg-black/50 backdrop-blur-sm border-b border-white/5"
   aria-label="Navegación principal"
 >
+  <!-- Mismo ancho que el hero (max-w-6xl): con max-w-5xl la fila no cabía en 1024 px y el botón de Discord se encogía -->
   <div
-    class="max-w-5xl mx-auto flex items-center justify-between gap-4 px-4 md:px-8 py-3"
+    class="max-w-6xl mx-auto flex items-center justify-between gap-4 lg:gap-8 px-4 md:px-8 py-3"
   >
     <a
       href="/"
@@ -29,7 +58,7 @@ const navLinks = [
         alt="San Andreas Roleplay"
       />
       <span
-        class="hidden lg:block self-center text-lg font-semibold whitespace-nowrap text-white"
+        class="hidden lg:block self-center text-xl font-extrabold tracking-tight whitespace-nowrap text-white"
         >San Andreas Roleplay</span
       >
     </a>
@@ -58,23 +87,28 @@ const navLinks = [
         href="https://discord.gg/sa-rp"
         target="_blank"
         rel="noopener"
-        class="flex items-center gap-2 px-3 md:px-4 py-2 text-sm font-bold rounded-lg border border-[#5865f2] text-[#8b95f8] hover:bg-[#5865f2] hover:text-white transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5865f2] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+        class="flex h-9 shrink-0 items-center gap-2 px-3 md:px-4 text-sm font-bold whitespace-nowrap rounded-lg border border-[#5865f2] text-[#8b95f8] hover:bg-[#5865f2] hover:text-white transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5865f2] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         aria-label="Unirse al servidor de Discord de San Andreas Roleplay"
       >
-        <img src="/images/discord.png" width="891" height="633" alt="" class="h-4 w-auto" />
+        <!-- max-w-none: con el max-width: 100% de Tailwind el ícono no cuenta en el ancho mínimo del botón y el texto se salía por el borde -->
+        <img
+          src="/images/discord.png"
+          width="891"
+          height="633"
+          alt=""
+          class="h-4 w-auto max-w-none shrink-0"
+        />
         <span class="hidden sm:inline md:hidden lg:inline">Discord</span>
       </a>
 
       <a
-        class="px-3 md:px-5 py-2 text-sm font-bold rounded-lg bg-primary text-black uppercase tracking-wide transition-transform duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+        class="inline-flex h-9 shrink-0 items-center whitespace-nowrap px-4 md:px-5 text-sm font-bold rounded-lg border border-primary bg-primary text-black uppercase tracking-wide transition-transform duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         href="https://ucp.sarp.es/auth/signup"
         target="_blank"
         rel="noopener"
-        aria-label="Crear una cuenta gratis en San Andreas Roleplay"
+        aria-label="Crear cuenta gratis en San Andreas Roleplay"
       >
-        <span class="whitespace-nowrap lg:hidden">Crear cuenta</span><span
-          class="hidden whitespace-nowrap lg:inline">Crear cuenta gratis</span
-        >
+        Crear cuenta
       </a>
 
       <!-- Menú móvil -->
@@ -91,8 +125,10 @@ const navLinks = [
             stroke="currentColor"
             stroke-width="2"
             aria-hidden="true"
-            ><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"
-            ></path></svg
+            ><path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4 6h16M4 12h16M4 18h16"></path></svg
           >
           <svg
             class="h-6 w-6 hidden group-open:block"
@@ -102,8 +138,10 @@ const navLinks = [
             stroke="currentColor"
             stroke-width="2"
             aria-hidden="true"
-            ><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"
-            ></path></svg
+            ><path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"></path></svg
           >
         </summary>
         <ul
