@@ -8,7 +8,7 @@ const description =
   "Condiciones de uso del servidor, la web, el panel de usuario, el foro, Discord, el launcher y la tienda de San Andreas Roleplay: cuentas, compras, skins y sanciones.";
 // Fecha de publicación o de la última edición: actualízala cada vez que se
 // toque esta página (ver CLAUDE.md). El texto visible sale de aquí.
-const updated = "2026-12-13";
+const updated = "2026-12-17";
 const updatedLabel = new Date(`${updated}T12:00:00Z`).toLocaleDateString(
   "es",
   { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" },
@@ -21,6 +21,12 @@ const SHOP = "https://ucp.sarp.es/app/ucp/shop";
 const FORUM = "https://forum.sarp.es";
 const DISCORD = "https://discord.gg/sa-rp";
 const TICKETS = "/docs/sistema-de-tickets";
+// Tienda pública de Monedas (sin iniciar sesión) y documentos de PayNow, que
+// vende y cobra los pagos con dinero real como comerciante registrado.
+const STORE = "/tienda";
+const PAYNOW_TERMS = "https://paynow.gg/legal/terms-of-use";
+const PAYNOW_PRIVACY = "https://paynow.gg/legal/privacy-policy";
+const PAYNOW_BUYER = "https://paynow.gg/legal/buyer-agreement";
 const ext = { target: "_blank", rel: "noopener" };
 ---
 
@@ -61,7 +67,8 @@ const ext = { target: "_blank", rel: "noopener" };
       <ol type="a">
         <li>
           <a href="/">gta-rol.com</a>: sitio web principal de San Andreas
-          Roleplay.
+          Roleplay, con la tienda pública de Monedas en
+          <a href={STORE}>gta-rol.com/tienda</a>.
         </li>
         <li>
           <a href="https://ucp.sarp.es" target="_blank" rel="noopener"
@@ -430,7 +437,8 @@ const ext = { target: "_blank", rel: "noopener" };
           >LOS BIENES VIRTUALES NO TIENEN VALOR MONETARIO FUERA DEL SERVICIO, NO
           SON DINERO NI MEDIO DE PAGO Y NO PUEDEN CANJEARSE, RETIRARSE NI
           REEMBOLSARSE POR DINERO REAL,</span
-        > salvo cuando la ley lo exija. SARP no
+        > salvo cuando la ley lo exija o cuando PayNow reembolse el pago de la
+        compra (<a href="#seccion-5-6">sección 5.6</a>). SARP no
         compra Bienes Virtuales a los usuarios ni ofrece ningún mecanismo de
         retiro ("cash out").
       </p>
@@ -587,17 +595,27 @@ const ext = { target: "_blank", rel: "noopener" };
 
       <h2 id="seccion-5">5. Compras, precios y pagos</h2>
 
-      <h3 id="seccion-5-1">5.1. Tienda oficial</h3>
+      <h3 id="seccion-5-1">5.1. Tienda oficial y PayNow</h3>
       <p>
-        La única tienda oficial de SARP es la del panel de usuario, en
-        <a href={SHOP} {...ext}
-          >ucp.sarp.es</a
-        > (la "Tienda"). Los pagos con dinero real se procesan a través de proveedores
-        de pago externos, cuyas condiciones y políticas de
-        privacidad también se aplican a tu pago. SARP no recibe ni almacena los
-        datos completos de tus tarjetas. No reconocemos compras hechas por otros
-        canales, revendedores o terceros.
-        {/* Proveedor de pago aún sin publicar: dLocal Go (Uruguay). Iba tras "proveedores de pago externos": ", actualmente dLocal Go". */}
+        Los productos de SARP solo se venden en la tienda del panel de usuario,
+        en <a href={SHOP} {...ext}>ucp.sarp.es</a>, y en la tienda pública de
+        Monedas, en <a href={STORE}>gta-rol.com/tienda</a>, que no exige
+        iniciar sesión (ambas, la "Tienda"). No reconocemos compras hechas por
+        otros canales, revendedores o terceros.
+      </p>
+      <p>
+        Los pagos con dinero real de la Tienda los vende y cobra
+        <strong>PayNow Services, Inc.</strong> ("PayNow"), sociedad de
+        Pensilvania, Estados Unidos, que actúa como comerciante registrado
+        (merchant of record) y agente comercial de SARP. Recibe tu pedido, cobra
+        el pago, calcula los impuestos que correspondan según tu país y te envía
+        el recibo. SARP entrega los Bienes Virtuales que compras y responde por
+        ellos según estos Términos. Al pagar aceptas también los
+        <a href={PAYNOW_TERMS} {...ext}>términos de uso</a> y el
+        <a href={PAYNOW_BUYER} {...ext}>acuerdo del comprador</a> de PayNow, que
+        trata los datos de tu pago según su
+        <a href={PAYNOW_PRIVACY} {...ext}>política de privacidad</a>. SARP no
+        recibe ni almacena los datos de tus tarjetas ni de tus medios de pago.
       </p>
 
       <h3 id="seccion-5-2">5.2. Qué compras</h3>
@@ -611,26 +629,30 @@ const ext = { target: "_blank", rel: "noopener" };
 
       <h3 id="seccion-5-3">5.3. Precios, impuestos y comprobantes</h3>
       <p>
-        Los precios se expresan en dólares estadounidenses e incluyen los
-        impuestos que correspondan, salvo que se indique otra cosa. Si pagas en
-        otra moneda o con criptomonedas, el proveedor de pago aplica su tipo de
-        cambio y sus comisiones. SARP emitirá el documento tributario que
-        corresponda según la ley chilena. Podemos cambiar los precios y
-        productos de la <a href={SHOP} {...ext}>Tienda</a> en cualquier momento; los cambios no afectan las
-        compras ya completadas.
+        Los precios de la <a href={SHOP} {...ext}>Tienda</a> se expresan en
+        dólares estadounidenses. El total final, con los impuestos que
+        correspondan según tu país y los cupones de descuento que uses, lo
+        muestra PayNow en su página de pago antes de que pagues. Según tu país y
+        el medio de pago que elijas, PayNow puede cobrarte en otra moneda con su
+        tipo de cambio, y tu banco o medio de pago puede cobrarte sus propias
+        comisiones. SARP emite la boleta electrónica que corresponde según la
+        ley chilena y te la envía por correo. PayNow te envía además el recibo
+        del pago. Podemos cambiar los precios y productos de la Tienda en
+        cualquier momento; los cambios no afectan las compras ya completadas.
       </p>
 
       <h3 id="seccion-5-4">5.4. Confirmación y entrega</h3>
       <p>
-        Una vez confirmado el pago, la compra queda registrada en tu historial
-        de compras del <a href={UCP} {...ext}>panel de usuario</a> y se confirma
-        por correo electrónico. La
+        Cuando PayNow confirma el pago, la compra queda registrada en el
+        historial de compras de la cuenta que la recibe, en el
+        <a href={UCP} {...ext}>panel de usuario</a>, y te la confirmamos por
+        correo electrónico. La
         mayoría de los productos se entregan de inmediato y de forma automática;
         algunos requieren que tu personaje o tu cuenta estén desconectados del
         juego. Si un producto pagado no se entrega, contáctanos dentro de 30
         días mediante un <a href={TICKETS}>ticket</a> o a
         <a href={`mailto:${mail}`}>{mail}</a>, y lo
-        entregaremos o reembolsaremos.
+        entregaremos o le pediremos a PayNow que te reembolse el pago.
       </p>
 
       <h3 id="seccion-5-5">5.5. Derecho de retracto</h3>
@@ -643,22 +665,26 @@ const ext = { target: "_blank", rel: "noopener" };
         TRAS EL PAGO.
       </p>
 
-      <h3 id="seccion-5-6">5.6. Compras finales y reembolsos</h3>
+      <h3 id="seccion-5-6">5.6. Reembolsos</h3>
       <p>
-        <span class="text-white"
-          >TODAS LAS COMPRAS SON FINALES Y NO REEMBOLSABLES,</span
-        > salvo (i) cobros
+        Como comerciante registrado, PayNow recibe y resuelve las solicitudes de
+        reembolso de los pagos hechos en la Tienda, según su
+        <a href={PAYNOW_BUYER} {...ext}>acuerdo del comprador</a>. Si quieres
+        pedir uno, hazlo directamente a PayNow. SARP no reembolsa pagos por su
+        cuenta, pero le pedirá a PayNow que te reembolse en caso de (i) cobros
         duplicados o errores de cobro atribuibles a SARP, (ii) productos pagados
-        que no se entregaron y (iii) los demás casos en que la ley lo exija. No
-        se reembolsan los Bienes Virtuales no usados al cerrar o perder una
-        cuenta, ni las compras de cuentas sancionadas por incumplir estos
-        Términos.
+        que no se entregaron y (iii) los demás casos en que la ley lo exija.
+        SARP no pedirá reembolsos por Bienes Virtuales no usados al cerrar o
+        perder una cuenta, ni por compras de cuentas sancionadas por incumplir
+        estos Términos. Si un pago se reembolsa, SARP retira los Bienes
+        Virtuales entregados con esa compra (o su equivalente, si ya se usaron).
       </p>
 
       <h3 id="seccion-5-7">5.7. Contracargos y disputas</h3>
       <p>
         Si tienes un problema con un pago, contáctanos antes de iniciar un
-        contracargo o una disputa con tu banco o proveedor de pago. Mientras la
+        contracargo o una disputa con tu banco o con PayNow, que como
+        comerciante registrado es quien la gestiona. Mientras la
         disputa esté abierta podemos suspender la cuenta y retener los Bienes
         Virtuales asociados; si el pago se revierte, podemos retirar los Bienes
         Virtuales entregados (o su equivalente, si ya se usaron). Los pagos
@@ -679,8 +705,10 @@ const ext = { target: "_blank", rel: "noopener" };
 
       <h3 id="seccion-5-9">5.9. Regalos</h3>
       <p>
-        Si compras un producto para otra cuenta, el producto se entrega a esa
-        cuenta y la compra queda sujeta a estas mismas condiciones.
+        Si compras un producto para otra cuenta (como regalo en el panel de
+        usuario o indicando su nombre en la tienda pública), el producto se
+        entrega a esa cuenta y la compra queda sujeta a estas mismas
+        condiciones. Revisa bien el nombre de la cuenta antes de pagar.
       </p>
 
       <h2 id="seccion-6">6. Actualizaciones, launcher, mods y API</h2>
@@ -730,12 +758,12 @@ const ext = { target: "_blank", rel: "noopener" };
         EN LA MÁXIMA MEDIDA PERMITIDA POR LA LEY, SARP NO RESPONDE POR DAÑOS
         INDIRECTOS, INCIDENTALES O PUNITIVOS, LUCRO CESANTE NI PÉRDIDA DE DATOS O
         DE BIENES VIRTUALES, Y SU RESPONSABILIDAD TOTAL NO EXCEDERÁ EL MONTO QUE
-        HAYAS PAGADO A SARP EN LOS SEIS (6) MESES ANTERIORES AL HECHO QUE
+        HAYAS PAGADO POR COMPRAS EN LA TIENDA EN LOS SEIS (6) MESES ANTERIORES AL HECHO QUE
         ORIGINA EL RECLAMO.
       </p>
       <p>
-        SARP tampoco responde por: (i) servicios de terceros, como Discord, los
-        proveedores de pago o el juego base; (ii) la conducta de otros usuarios
+        SARP tampoco responde por: (i) servicios de terceros, como Discord,
+        PayNow o el juego base; (ii) la conducta de otros usuarios
         ni sus interacciones contigo; ni (iii) los daños derivados de que
         compartas tu cuenta o no protejas tus credenciales.
       </p>
@@ -761,7 +789,8 @@ const ext = { target: "_blank", rel: "noopener" };
         21.719 (según la Ley N° 21.855), también conforme a esas modificaciones.
         El detalle está en la <a href="/privacidad">Política de Privacidad</a>,
         que describe qué datos tratamos, para qué, con quién los compartimos
-        (por ejemplo, proveedores de pago, de almacenamiento o de correo) y por
+        (por ejemplo, PayNow y nuestros proveedores de almacenamiento o de
+        correo) y por
         cuánto tiempo.
       </p>
       <p>

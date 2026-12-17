@@ -11,7 +11,7 @@ const description =
   "Qué datos trata San Andreas Roleplay en el juego, el panel, el foro, Discord y la web, quién del equipo los ve, cuánto tiempo se guardan y tus derechos.";
 // Fecha de publicación o de la última edición: actualízala cada vez que se
 // toque esta página (ver CLAUDE.md). El texto visible sale de aquí.
-const updated = "2026-12-13";
+const updated = "2026-12-17";
 const updatedLabel = new Date(`${updated}T12:00:00Z`).toLocaleDateString(
   "es",
   { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" },
@@ -23,6 +23,10 @@ const FORUM = "https://forum.sarp.es";
 const DISCORD = "https://discord.gg/sa-rp";
 const TICKETS = "/docs/sistema-de-tickets";
 const BLEETER = "/docs/bleeter";
+// Tienda pública de Monedas (sin iniciar sesión) y política de privacidad de
+// PayNow, que vende y cobra los pagos con dinero real como comerciante registrado.
+const STORE = "/tienda";
+const PAYNOW_PRIVACY = "https://paynow.gg/legal/privacy-policy";
 const ext = { target: "_blank", rel: "noopener" };
 ---
 
@@ -70,7 +74,10 @@ const ext = { target: "_blank", rel: "noopener" };
       </p>
       <p>Esta Política se aplica al Servicio, que incluye:</p>
       <ol type="a">
-        <li><a href="/">gta-rol.com</a>: sitio web principal;</li>
+        <li>
+          <a href="/">gta-rol.com</a>: sitio web principal, con la tienda
+          pública de Monedas en <a href={STORE}>gta-rol.com/tienda</a>;
+        </li>
         <li>
           <a href={UCP} {...ext}>ucp.sarp.es</a>: panel de control de usuario
           (el "panel de usuario");
@@ -547,23 +554,49 @@ const ext = { target: "_blank", rel: "noopener" };
 
       <h3 id="seccion-3-10">3.10. Compras y pagos</h3>
       <p>
-        <strong>Qué:</strong> producto, monto, moneda, método de pago, estado,
-        fecha y, si es un regalo, la cuenta que lo recibe. Del pago
-        guardamos los datos que nos devuelve el proveedor de pago (nombre, correo, identificador y país
-        del pagador, montos e identificador de la transacción). Nunca recibimos ni guardamos los datos de tu tarjeta.
-        {/* Proveedor de pago aún sin publicar: dLocal Go (Uruguay). Texto con nombre: "Del pago con dLocal Go guardamos los datos que nos devuelve (…)". */}
+        Los pagos con dinero real de la <a href={SHOP} {...ext}>Tienda</a> y de
+        la <a href={STORE}>tienda pública</a> los vende y cobra PayNow
+        Services, Inc. (EE. UU.), como comerciante registrado (merchant of
+        record) de SARP. Los datos que escribes en la página de pago de PayNow
+        (tarjeta u otro medio de pago, nombre, correo y facturación) los trata
+        PayNow como responsable, según su
+        <a href={PAYNOW_PRIVACY} {...ext}>política de privacidad</a>. Nunca
+        recibimos ni guardamos los datos de tu tarjeta ni de tu medio de pago.
+      </p>
+      <p>
+        <strong>Qué:</strong> de cada compra guardamos el producto, el monto, la
+        moneda, el medio de pago, el estado, la fecha, el cupón de descuento si
+        usaste uno, los identificadores del pedido en PayNow y, si es un regalo,
+        la cuenta que lo recibe. Para abrir el pago le enviamos a PayNow el
+        nombre y el número de tu cuenta (en la tienda pública, los de la cuenta
+        que recibe la compra) y el producto. PayNow nos muestra los datos de
+        cada pedido (nombre y correo del pagador, país de facturación, dirección
+        IP desde la que se pagó, montos y moneda) en su panel, donde los
+        consultamos cuando hace falta. No los copiamos a nuestros registros. Si
+        compras en la tienda pública, sin iniciar sesión, guardamos además el
+        correo que escribes y el nombre de la cuenta que indicaste. De las
+        compras anteriores hechas con otros medios de pago conservamos los datos
+        del pagador que nos entregó ese medio (nombre, correo, identificador y
+        país del pagador e identificador de la transacción).
       </p>
       <p>
         <strong>Para qué:</strong> entregarte lo que compras, enviarte la
-        confirmación, atender reclamos, contracargos y fraudes, cumplir nuestras
-        obligaciones tributarias y aplicar los beneficios que dependen de tus compras (por ejemplo, requisitos de membresías y roles de donador).
+        confirmación y la boleta electrónica, atender reclamos, reembolsos,
+        contracargos y fraudes, cumplir nuestras obligaciones tributarias y
+        aplicar los beneficios que dependen de tus compras (por ejemplo,
+        requisitos de membresías y roles de donador). Una compra hecha en la
+        tienda pública cuenta para esos beneficios como compra de la cuenta que
+        la recibe. La boleta la emitimos ante el Servicio de Impuestos Internos
+        (SII) sin tus datos personales. Solo lleva el monto, las Monedas y el
+        número de la compra.
       </p>
       <p>
         <strong>Para qué no:</strong> no mostramos tus montos a otros jugadores.
         Ten en cuenta que algunos beneficios hacen visible que compraste (por
         ejemplo, el rol de donador o premium en Discord, la membresía Élite para quienes más han
         gastado y la foto del foro de los compradores recientes en
-        la <a href={SHOP} {...ext}>Tienda</a>; ver
+        la <a href={SHOP} {...ext}>Tienda</a> y, sin nombres, en la
+        <a href={STORE}>tienda pública</a>; ver
         <a href="#seccion-6">sección 6</a>).
       </p>
       <p>
@@ -571,8 +604,8 @@ const ext = { target: "_blank", rel: "noopener" };
         Admin o superior puede ver el historial de compras de una cuenta
         (producto, monto, estado y método) y su total gastado, cuando atiende un
         reclamo o un caso. Solo la cuenta del propietario de SARP puede ver los
-        datos del pagador y los reportes de ingresos.
-        {/* Proveedor de pago aún sin publicar: dLocal Go (Uruguay). Texto con nombre: "los datos del pagador de dLocal Go". */}
+        datos del pagador (en el panel de PayNow y, en la tienda pública, el
+        correo del comprador) y los reportes de ingresos.
       </p>
       <p>
         <strong>Cuánto tiempo:</strong> el plazo que exige la ley tributaria (en
@@ -816,7 +849,8 @@ const ext = { target: "_blank", rel: "noopener" };
         <li>
           <strong><a href={SHOP} {...ext}>Tienda</a>:</strong> si compraste un
           producto, tu foto del foro puede aparecer entre los compradores
-          recientes de ese producto.
+          recientes de ese producto y, sin tu nombre, en la
+          <a href={STORE}>tienda pública</a>.
         </li>
         <li>
           <strong>Discord:</strong> tus roles en el
@@ -846,8 +880,14 @@ const ext = { target: "_blank", rel: "noopener" };
           <strong>Discord (EE. UU.):</strong> vinculación de cuentas, roles y
           avisos.
         </li>
-        {/* Proveedor de pago aún sin publicar: dLocal Go (Uruguay). Entrada con nombre: "dLocal Go (Uruguay): procesamiento de pagos." */}
-        <li><strong>Proveedor de pago:</strong> procesamiento de pagos.</li>
+        <li>
+          <strong>PayNow (EE. UU.):</strong> vende y cobra los pagos con dinero
+          real como comerciante registrado. A diferencia del resto, trata los
+          datos de tu pago como responsable, según su
+          <a href={PAYNOW_PRIVACY} {...ext}>política de privacidad</a> (<a
+            href="#seccion-3-10">sección 3.10</a
+          >).
+        </li>
         <li><strong>Proton (Suiza):</strong> envío de correos electrónicos.</li>
         <li>
           <strong>Backblaze (EE. UU.):</strong> almacenamiento de archivos (skins,
@@ -919,7 +959,9 @@ const ext = { target: "_blank", rel: "noopener" };
         También guarda en tu navegador preferencias y borradores (por ejemplo,
         el modo de vista o un mensaje sin enviar), que no salen de tu equipo. En
         el panel de usuario no hay publicidad ni herramientas de analítica o
-        seguimiento de terceros.
+        seguimiento de terceros. Al pagar, la ventana de pago de PayNow se abre
+        sobre la página. Es de PayNow y puede usar sus propias cookies, según su
+        <a href={PAYNOW_PRIVACY} {...ext}>política de privacidad</a>.
       </p>
 
       <h3 id="seccion-8-2">8.2. Sitio principal (gta-rol.com)</h3>
@@ -954,6 +996,14 @@ const ext = { target: "_blank", rel: "noopener" };
         navegador. Estos servicios no reciben los datos de tu cuenta de SARP. La
         <a href="/skins">galería de skins</a> descarga los modelos directamente
         desde Backblaze, que recibe tu IP (<a href="#seccion-7">sección 7</a>).
+      </p>
+      <p>
+        La <a href={STORE}>tienda pública</a> no muestra anuncios. Mientras la
+        pestaña está abierta, guarda en tu navegador la referencia de tu pago
+        para mostrarte el resultado al volver de PayNow, y en esa vuelta no mide
+        la visita con Google Analytics. La ventana de pago de PayNow se abre
+        sobre la página y puede usar sus propias cookies, según su
+        <a href={PAYNOW_PRIVACY} {...ext}>política de privacidad</a>.
       </p>
 
       <h2 id="seccion-9">
